@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.mapokezi_kinzudi.twa",
+        "sha256_cert_fingerprints": ["29:DD:F2:FE:A8:9E:33:BD:F2:E3:92:68:ED:17:D3:03:82:20:ED:2E:C0:C2:0A:C6:0F:EC:4B:E1:E7:52:69:6E"]
+      }
+    }]
