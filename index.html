@@ -575,6 +575,23 @@ $('#wGo').onclick=()=>boot();
 /* Innovista Shule: kwenye innovista-shule.vercel.app app hii iko /mapokezi/ na inatumia kuingia kwa Hub (ufunguo ule ule wa supabase-js).
    Ukitoka hapo, unatoka kwenye app zote za Hub na kurudi mwanzo. (On the Hub, signing out signs out of every app there.) */
 const ONHUB=/^\/mapokezi(\/|$)/.test(location.pathname);
+/* Innovista Shule: a way back to the Hub's home. The installed app has no browser Back button, so when this app is
+   opened inside Innovista Shule it shows a small "Innovista Shule" button (bottom left) that returns home. */
+(function () {
+  if (!ONHUB) return;
+  var add = function () {
+    if (document.getElementById('shule-home')) return;
+    var a = document.createElement('a'); a.id = 'shule-home'; a.href = '/';
+    a.title = 'Rudi Innovista Shule (Back to Innovista Shule)'; a.setAttribute('aria-label', a.title);
+    var i = document.createElement('span'); i.setAttribute('aria-hidden', 'true'); i.textContent = '⌂'; i.style.fontSize = '18px';
+    var t = document.createElement('b'); t.textContent = 'Innovista Shule'; if (innerWidth < 600) t.style.display = 'none';
+    a.appendChild(i); a.appendChild(t);
+    a.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:6px;min-width:44px;height:44px;padding:0 14px;justify-content:center;border-radius:22px;background:#0e6b55;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:.94';
+    document.body.appendChild(a);
+  };
+  if (document.body) add(); else addEventListener('DOMContentLoaded', add);
+})();
+
 const signOut=async()=>{await SB.auth.signOut();if(ONHUB){['subjectTeacherSystem_session_v1','srs-session-v1'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.href='/';return}SID=null;sel=new Map();stu=new Map();all();showL('lAuth');lmsg('')};
 $('#lOut').onclick=signOut;$('#out').onclick=signOut;
 

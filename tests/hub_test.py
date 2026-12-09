@@ -53,6 +53,8 @@ with sync_playwright() as pw:
     # 1. signed in on the Hub only: Mapokezi opens without its own sign-in, every file found under /mapokezi/
     A, missing = page('mapokezi', hub_session()); A.goto(BASE + '/mapokezi/'); A.wait_for_timeout(2500)
     ok(not A.is_visible('#lAuth'), 'Hub sign-in reused, no second sign-in')
+    ok(A.get_attribute('#shule-home', 'href') == '/' and A.is_visible('#shule-home'), 'inside Innovista Shule: a button back to its home')
+
     ok(not any('/auth/v1/token' in c for c in CALLS), 'no password sign-in was needed')
     ok(missing == [], 'every app file is found under /mapokezi/ (missing: %s)' % missing)
     # 2. its offline helper stays inside /mapokezi/ and keeps other apps' offline copies
@@ -68,6 +70,7 @@ with sync_playwright() as pw:
     # 4. on its own address the app works as before
     B, missing = page('own', hub_session()); B.goto(BASE + '/own/'); B.wait_for_timeout(2500)
     ok(missing == [], 'own address: every file found')
+    ok(B.query_selector('#shule-home') is None, 'own address: no Innovista Shule button')
     B.locator('#lOut:visible, #out:visible').first.click(); B.wait_for_timeout(1500)
     ok(B.url == BASE + '/own/' and B.is_visible('#lAuth'), 'own address: sign-out stays in the app as before')
     b.close()
