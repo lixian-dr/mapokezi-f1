@@ -571,7 +571,10 @@ $('#lGo').onclick=async()=>{
 $('#lPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lGo').click()});
 $('#jGo').onclick=async()=>{try{chk(await SB.rpc('join_school',{p_code:$('#jCode').value.trim(),p_full_name:$('#jName').value.trim()}));await boot()}catch(e){lmsg(/no school/i.test(e.message)?'Msimbo huo haupo.':e.message)}};
 $('#wGo').onclick=()=>boot();
-const signOut=async()=>{await SB.auth.signOut();SID=null;sel=new Map();stu=new Map();all();showL('lAuth');lmsg('')};
+/* Innovista Shule: kwenye innovista-shule.vercel.app app hii iko /mapokezi/ na inatumia kuingia kwa Hub (ufunguo ule ule wa supabase-js).
+   Ukitoka hapo, unatoka kwenye app zote za Hub na kurudi mwanzo. (On the Hub, signing out signs out of every app there.) */
+const ONHUB=/^\/mapokezi(\/|$)/.test(location.pathname);
+const signOut=async()=>{await SB.auth.signOut();if(ONHUB){['subjectTeacherSystem_session_v1','srs-session-v1'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.href='/';return}SID=null;sel=new Map();stu=new Map();all();showL('lAuth');lmsg('')};
 $('#lOut').onclick=signOut;$('#out').onclick=signOut;
 
 async function boot(){
