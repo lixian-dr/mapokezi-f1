@@ -560,7 +560,8 @@ const showL=w=>{lock.classList.remove('hide');['lAuth','lJoin','lWait'].forEach(
 let mode='in';
 $('#lseg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#lseg button').forEach(x=>x.classList.toggle('on',x===b));$('#lNameW').classList.toggle('hide',mode!=='up');$('#lGo').textContent=mode==='up'?'Fungua akaunti':'Ingia';$('#lPw').autocomplete=mode==='up'?'new-password':'current-password';lmsg('')});
 $('#lGo').onclick=async()=>{
-  const em=$('#lEm').value.trim(),pw=$('#lPw').value;if(!em||pw.length<6)return lmsg('Andika barua pepe na nenosiri (herufi 6 au zaidi).');
+  const em=$('#lEm').value.trim(),pw=$('#lPw').value;if(!em||!pw)return lmsg('Andika barua pepe na nenosiri.');
+  if(mode==='up'&&(pw.length<8||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)))return lmsg('Nenosiri jipya liwe na herufi 8 au zaidi, likiwa na herufi na namba.');
   const b=$('#lGo');b.disabled=true;lmsg('');
   try{if(mode==='up'){const r=chk(await SB.auth.signUp({email:em,password:pw,options:{data:{full_name:$('#lName').value.trim()}}}));if(!r.data.session){lmsg('Akaunti imefunguliwa. Fungua barua pepe yako kuthibitisha, kisha ingia.',true);b.disabled=false;return}}
     else chk(await SB.auth.signInWithPassword({email:em,password:pw}));
