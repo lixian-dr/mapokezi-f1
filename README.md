@@ -25,3 +25,10 @@ Imetengenezwa na **Innovista Prime** · WhatsApp 0692 219 480
 App hii pia inafunguka kwenye **https://innovista-shule.vercel.app/mapokezi/**, ikitumia kuingia kule kule kwa Hub (ufunguo ule ule wa supabase-js). Hifadhi ya app (`sw.js`) inafuta hifadhi zake za zamani tu (`mapokezi-f1-*`), hivyo nakala za app nyingine kwenye Hub zinabaki. Ukitoka hapo, unatoka kwenye app zote za Hub. Kwenye anwani yake (mapokezi-kinzudi.vercel.app) na APK hakuna kilichobadilika.
 
 Jaribio: `python3 tests/hub_test.py` (ukaguzi 9 kwenye browser halisi; linahitaji Playwright na supabase-js 2.45.4 — angalia juu ya faili).
+
+## Lugha mbili, wanaohamia na ripoti za PDF (Dec 2026)
+
+- **EN / SW**: kitufe juu (na kwenye skrini ya kuingia) kinabadilisha app nzima kati ya Kiswahili na Kiingereza, kama MaliTrack; chaguo linakumbukwa kwenye simu.
+- **Wanaohamia** (transfers in): sehemu mpya kwa wanafunzi wanaohamia kutoka shule nyingine, kidato chochote: kidato anachojiunga, shule anayotoka, barua ya uhamisho, sababu, pamoja na fomu ileile ya BEMIS. Wanahifadhiwa kwenye `f1_students` (`data.transfer = true`) na wanaingia moja kwa moja kwenye orodha ya shule ya Innovista Shule kwenye kidato chao.
+- **Ripoti PDF**: "Waliosajiliwa" → orodha ya wanafunzi wote waliopokelewa; "Wanaohamia" → orodha ya wanaohamia kwa kidato. Zote zina idadi ya wavulana na wasichana.
+- Jaribio: `python3 tests/mapokezi_test.py` (ukaguzi 24).

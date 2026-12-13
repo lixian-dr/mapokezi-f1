@@ -44,6 +44,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:12.5px;col
 .top{position:sticky;top:0;z-index:40;min-height:56px;padding-top:env(safe-area-inset-top);background:var(--top);color:#fff;display:flex;align-items:center;gap:10px;padding-inline:max(14px,2vw)}
 .logo{width:32px;height:32px;border-radius:9px;flex:none;display:block}
 .bn{font-weight:700;font-size:18px;line-height:1.05;margin-right:auto;white-space:nowrap}.bn .by{display:none}.ipw{font-family:Montserrat,Inter,sans-serif;font-weight:800;color:var(--ink)}.bn small{display:block;font:600 11px/1.3 Inter;opacity:.8}
+.lang{display:flex;gap:2px;background:rgb(255 255 255/.1);border-radius:9px;padding:2px}.lang button{min-height:32px;min-width:38px;border:0;border-radius:7px;background:transparent;color:#d7ece7;font:600 13px Inter,sans-serif;cursor:pointer}.lang button.on{background:rgb(255 255 255/.22);color:#fff}
+.lockbox .lang{justify-self:end;background:var(--soft)}.lockbox .lang button{color:var(--mute)}.lockbox .lang button.on{background:var(--fill);color:#fff}
 .conn{font-size:13px;font-weight:600;background:rgb(255 255 255/.14);padding:6px 12px;border-radius:99px;white-space:nowrap;display:flex;align-items:center;gap:6px}.conn i{width:8px;height:8px;border-radius:50%;background:#bbb}.conn.on i{background:#5ee08f}.conn.off i{background:#ff8a8a}
 .wrap{display:grid;grid-template-columns:236px minmax(0,1fr)}
 .side{background:var(--card);border-right:1px solid var(--line);padding:14px 10px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;display:flex;flex-direction:column;gap:2px}
@@ -55,7 +57,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:12.5px;col
 .bot{display:none}
 main{padding:clamp(14px,2.5vw,28px);max-width:1240px;width:100%}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}
-.bot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bot{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .bot a{display:grid;justify-items:center;gap:2px;padding:8px 2px 7px;color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:600}.bot a.on{color:var(--brand)}.bot a.on svg{stroke-width:2.5}
 main{padding-bottom:96px}}
 @media(max-width:600px){.conn span{display:none}}
@@ -63,6 +65,7 @@ main{padding-bottom:96px}}
 <header class="top">
   <img class="logo" src="icons/icon-192.png" alt="">
   <div class="bn">Mapokezi F1<small id="schoolTop">Kinzudi Secondary School</small><span class="by">by Innovista Prime</span></div>
+  <div class="lang" role="group" aria-label="Lugha (Language)"><button type="button" data-lang="en">EN</button><button type="button" data-lang="sw">SW</button></div>
   <span class="conn" id="conn"><i></i><span>Inaunganisha…</span></span>
 </header>
 <div class="wrap">
@@ -70,6 +73,7 @@ main{padding-bottom:96px}}
   <a href="#mapokezi" data-t="mapokezi"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Mapokezi</a>
   <a href="#orodha" data-t="orodha"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Waliochaguliwa<b id="nSel">0</b></a>
   <a href="#waliosajiliwa" data-t="waliosajiliwa"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg>Waliosajiliwa<b id="nReg">0</b></a>
+  <a href="#wanaohamia" data-t="wanaohamia"><svg viewBox="0 0 24 24"><path d="M3 12h13M12 7l5 5-5 5"/><path d="M21 4v16"/></svg>Wanaohamia<b id="nTr">0</b></a>
   <a href="#bemis" data-t="bemis"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Pakua kwa BEMIS</a>
   <a href="#mipangilio" data-t="mipangilio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Mipangilio</a>
   <div class="ver"><span id="schoolL">Kidato cha Kwanza 2027</span><br>Imetengenezwa na <b class="ipw">Innovista Prime</b></div>
@@ -156,11 +160,21 @@ main{padding-bottom:96px}}
 </section>
 
 <section id="v-waliosajiliwa" class="hide">
-  <div class="vh"><div><h1>Waliosajiliwa</h1><div class="mute small">Wanafunzi wa Kidato cha Kwanza waliopokelewa shuleni</div></div><a class="btn pri" href="#bemis">Pakua kwa BEMIS</a></div>
+  <div class="vh"><div><h1>Waliosajiliwa</h1><div class="mute small">Wanafunzi wa Kidato cha Kwanza waliopokelewa shuleni</div></div><div class="acts"><button class="btn yel" type="button" id="pdfReg">🖨 Ripoti PDF</button><a class="btn pri" href="#bemis">Pakua kwa BEMIS</a></div></div>
   <div class="panel">
     <div class="tools"><input id="rq" type="search" placeholder="Tafuta jina au namba" aria-label="Tafuta"><div class="tabs" id="rf"><button data-f="all" class="on">Wote</button><button data-f="M">Wavulana</button><button data-f="F">Wasichana</button><button data-f="out">Nje ya orodha</button></div></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Namba ya mtihani</th><th>Jina kamili</th><th>Jinsi</th><th class="n">Umri</th><th>Shule atokayo</th><th>Mlezi</th><th>Simu</th><th>Tarehe</th><th></th></tr></thead><tbody id="rb"></tbody></table></div>
     <div class="empty" id="re">Hakuna mwanafunzi aliyesajiliwa bado.</div>
+  </div>
+</section>
+
+<section id="v-wanaohamia" class="hide">
+  <div class="vh"><div><h1>Wanaohamia</h1><div class="mute small">Wanafunzi wanaohamia kutoka shule nyingine, kidato chochote</div></div><div class="acts"><button class="btn yel" type="button" id="pdfTr">🖨 Ripoti PDF</button><button class="btn pri" type="button" id="trNew">＋ Sajili anayehamia</button></div></div>
+  <div class="cards" id="trCards"></div>
+  <div class="panel">
+    <div class="tools"><input id="tq" type="search" placeholder="Tafuta jina au shule" aria-label="Tafuta"><div class="tabs" id="tf"><button data-f="all" class="on">Wote</button><button data-f="M">Wavulana</button><button data-f="F">Wasichana</button></div><select id="tk" aria-label="Kidato" style="max-width:180px"><option value="">Vidato vyote</option><option value="1">Kidato cha 1</option><option value="2">Kidato cha 2</option><option value="3">Kidato cha 3</option><option value="4">Kidato cha 4</option><option value="5">Kidato cha 5</option><option value="6">Kidato cha 6</option></select></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Jina kamili</th><th>Jinsi</th><th>Kidato</th><th>Shule anayotoka</th><th>Tarehe ya kuhamia</th><th>Barua ya uhamisho</th><th>Mlezi</th><th>Simu</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="empty" id="te">Hakuna mwanafunzi aliyehamia bado.</div>
   </div>
 </section>
 
@@ -218,6 +232,7 @@ main{padding-bottom:96px}}
   <a href="#mapokezi" data-t="mapokezi"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Mapokezi</a>
   <a href="#orodha" data-t="orodha"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Orodha</a>
   <a href="#waliosajiliwa" data-t="waliosajiliwa"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg>Waliosajiliwa</a>
+  <a href="#wanaohamia" data-t="wanaohamia"><svg viewBox="0 0 24 24"><path d="M3 12h13M12 7l5 5-5 5"/><path d="M21 4v16"/></svg>Wanaohamia</a>
   <a href="#bemis" data-t="bemis"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>BEMIS</a>
   <a href="#mipangilio" data-t="mipangilio"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akaunti</a>
 </nav>
@@ -248,6 +263,14 @@ main{padding-bottom:96px}}
   <div class="steps" id="steps"></div>
   <div class="body">
    <div class="pane" data-p="0">
+    <div class="g trOnly hide" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)">
+     <label class="f"><span class="rq">Kidato anachojiunga</span><select id="tform"><option value="">Chagua</option><option value="1">Kidato cha 1</option><option value="2">Kidato cha 2</option><option value="3">Kidato cha 3</option><option value="4">Kidato cha 4</option><option value="5">Kidato cha 5</option><option value="6">Kidato cha 6</option></select></label>
+     <label class="f"><span class="rq">Shule anayotoka</span><input id="tsc" autocapitalize="characters" placeholder="mf. MBEZI SECONDARY SCHOOL"></label>
+     <label class="f">Mkoa / Halmashauri ya shule hiyo<input id="tarea" placeholder="mf. Kinondoni MC - Dar es Salaam"></label>
+     <label class="f">Namba ya barua ya uhamisho<input id="tlet" placeholder="mf. AB.123/456/01"></label>
+     <label class="f">Namba ya mtihani (kama ipo)<input id="tex" autocapitalize="characters" placeholder="mf. PS0204195-0008"></label>
+     <label class="f">Sababu ya kuhamia<input id="trsn" placeholder="mf. Mzazi amehamishwa kazi"></label>
+    </div>
     <div class="g">
      <label class="f"><span class="rq">Jina la kwanza</span><input id="fn" autocapitalize="characters"></label>
      <label class="f"><span class="rq">Jina la kati</span><input id="mn" autocapitalize="characters"></label>
@@ -266,11 +289,11 @@ main{padding-bottom:96px}}
    <div class="pane hide" data-p="1">
     <div class="q"><div class="yn"><span>Je, <b class="nm"></b> ana ulemavu?</span><label><input type="radio" name="dis" value="yes">Ndiyo</label><label><input type="radio" name="dis" value="no" checked>Hapana</label></div><label class="f hide" id="disW" style="max-width:420px">Aina ya ulemavu<input id="disT" placeholder="mf. uoni hafifu"></label></div>
     <div class="q"><div class="yn"><span>Je, <b class="nm"></b> anaishi katika mazingira hatarishi?</span><label><input type="radio" name="vul" value="yes">Ndiyo</label><label><input type="radio" name="vul" value="no" checked>Hapana</label></div></div>
-    <div class="q"><div class="yn"><span>Je, <b class="nm"></b> ni yatima?</span><label><input type="radio" name="orp" value="yes">Ndiyo</label><label><input type="radio" name="orp" value="no" checked>Hapana</label></div><label class="f hide" id="orpW" style="max-width:300px">Amefiwa na<select id="orpT"><option>Baba</option><option>Mama</option><option>Wazazi wote</option></select></label></div>
+    <div class="q"><div class="yn"><span>Je, <b class="nm"></b> ni yatima?</span><label><input type="radio" name="orp" value="yes">Ndiyo</label><label><input type="radio" name="orp" value="no" checked>Hapana</label></div><label class="f hide" id="orpW" style="max-width:300px">Amefiwa na<select id="orpT"><option value="Baba">Baba</option><option value="Mama">Mama</option><option value="Wazazi wote">Wazazi wote</option></select></label></div>
    </div>
    <div class="pane hide" data-p="2">
     <div class="g" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-     <label class="f"><span class="rq">Uraia</span><select id="cit"><option>Tanzania</option><option>Kenya</option><option>Uganda</option><option>Burundi</option><option>Rwanda</option><option>DRC</option><option>Malawi</option><option>Msumbiji</option><option>Zambia</option><option>Nyingine</option></select></label>
+     <label class="f"><span class="rq">Uraia</span><select id="cit"><option>Tanzania</option><option>Kenya</option><option>Uganda</option><option>Burundi</option><option>Rwanda</option><option>DRC</option><option>Malawi</option><option value="Msumbiji">Msumbiji</option><option>Zambia</option><option value="Nyingine">Nyingine</option></select></label>
      <label class="f"><span class="rq">Kata ya makazi</span><input id="ward" list="wards" placeholder="mf. Goba - Ubungo MC - Dar es Salaam"></label>
      <label class="f"><span class="rq">Umbali kutoka nyumbani (km)</span><input id="dist" type="number" step="0.1" min="0" inputmode="decimal"></label>
      <div><span class="mute small" style="font-weight:500">Malazi</span><div class="yn"><label><input type="radio" name="acc" value="none" checked>Hakuna</label><label><input type="radio" name="acc" value="boarding">Bweni</label><label><input type="radio" name="acc" value="hostel">Hosteli</label></div></div>
@@ -305,6 +328,7 @@ main{padding-bottom:96px}}
 </style>
 <div class="lock" id="lock">
   <div class="lockbox">
+    <div class="lang" role="group" aria-label="Lugha (Language)"><button type="button" data-lang="en">EN</button><button type="button" data-lang="sw">SW</button></div>
     <div class="lg"><img src="icons/icon-192.png" alt=""><div><h1>Mapokezi F1</h1><div class="mute small">Kupokea wanafunzi wa Kidato cha Kwanza</div></div></div>
     <div id="lAuth" style="display:grid;gap:12px">
       <div class="lseg" id="lseg"><button class="on" data-m="in">Ingia</button><button data-m="up">Jisajili</button></div>
@@ -327,6 +351,16 @@ main{padding-bottom:96px}}
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div id="printArea" aria-hidden="true"></div>
+<style>
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;color:#000;font:10.5pt/1.35 Arial,Helvetica,sans-serif}
+  @page{size:A4 landscape;margin:12mm 10mm}
+  #printArea .ph{text-align:center;margin-bottom:8px}#printArea .ph b{display:block;font-size:13pt}#printArea .ph span{display:block;font-weight:700;font-size:11.5pt;margin-top:2px}#printArea .ph small{display:block;font-size:9.5pt;margin-top:3px}
+  #printArea table{width:100%;border-collapse:collapse;margin-top:6px}#printArea th,#printArea td{border:.6pt solid #000;padding:2.5pt 4pt;text-align:left;vertical-align:top}#printArea th{background:#e8e8e8}
+  #printArea td.n,#printArea th.n{text-align:right}#printArea tr.grand td{font-weight:700;background:#f2f2f2}#printArea .sum{width:auto;min-width:50%;margin-bottom:8px}
+  #printArea .foot{margin-top:10px;font-size:9pt;display:flex;justify-content:space-between}}
+</style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -334,29 +368,69 @@ main{padding-bottom:96px}}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- lugha mbili (two languages): Kiswahili na English, kama MaliTrack ---------- */
+let LANG='sw';try{LANG=localStorage.getItem('mapokezi_lang')||'sw'}catch(e){}
+const L=(sw,en)=>LANG==='en'?en:sw;
+/* maandishi yasiyobadilika ya ukurasa (the page's fixed words): Kiswahili -> English */
+const DICT={'Mapokezi':'Admission','Waliochaguliwa':'Selected','Waliosajiliwa':'Registered','Wanaohamia':'Transfers in','Pakua kwa BEMIS':'Export to BEMIS','Mipangilio':'Settings','Orodha':'List','Akaunti':'Account','Menyu':'Menu','Menyu ya chini':'Bottom menu',
+'Kidato cha Kwanza 2027':'Form One 2027','Imetengenezwa na':'Made by','Inaunganisha…':'Connecting…','Mapokezi ya wanafunzi':'Student admission','orodha ya TAMISEMI':'TAMISEMI list','Wameripoti':'Reported','Bado kuripoti':'Not yet reported','kwenye orodha':'on the list','Wamefika leo':'Arrived today',
+'Andika namba ya mtihani ya mwanafunzi':"Type the student's exam number",'Namba ya mtihani wa darasa la saba kama ilivyo kwenye orodha, mf. PS0204195-0008. Unaweza kuandika tarakimu za mwisho tu (mf. 4195-0008).':'The Standard Seven exam number as on the list, e.g. PS0204195-0008. You can type just the last digits (e.g. 4195-0008).',
+'Namba ya mtihani':'Exam number','Tafuta':'Search','Maendeleo ya mapokezi':'Admission progress','Pakia orodha ya waliochaguliwa kwanza.':'Upload the selection list first.','Waliosajiliwa karibuni':'Recently registered','Bado hakuna.':'None yet.',
+'Orodha ya waliochaguliwa':'Selection list','Wanafunzi waliopangiwa Kinzudi kujiunga Kidato cha Kwanza 2027':'Students placed at Kinzudi for Form One 2027','Pakia orodha':'Upload the list','Chagua faili au liburute hapa':'Choose a file or drag it here','Excel, CSV au PDF ya orodha ya TAMISEMI':'Excel, CSV or PDF of the TAMISEMI list',
+'Au nakili jedwali kutoka tovuti ya TAMISEMI na ulibandike hapa':'Or copy the table from the TAMISEMI website and paste it here','Soma orodha iliyobandikwa':'Read the pasted list','Tafuta namba au shule':'Search number or school','Wote':'All','Bado':'Not yet','Na.':'No.','Jinsi':'Sex','Shule atokayo':'Primary school','Halmashauri':'Council','Hali':'Status',
+'Orodha bado haijapakiwa.':'The list has not been uploaded yet.','Onyesha zaidi':'Show more','Futa orodha yote ya waliochaguliwa':'Delete the whole selection list','Wanafunzi waliokwisha sajiliwa hawataguswa.':'Students already registered are not affected.','Futa orodha':'Delete the list',
+'Wanafunzi wa Kidato cha Kwanza waliopokelewa shuleni':'Form One students received at school','🖨 Ripoti PDF':'🖨 PDF report','Tafuta jina au namba':'Search name or number','Wavulana':'Boys','Wasichana':'Girls','Nje ya orodha':'Not on the list','Jina kamili':'Full name','Umri':'Age','Mlezi':'Guardian','Simu':'Phone','Tarehe':'Date',
+'Hakuna mwanafunzi aliyesajiliwa bado.':'No student registered yet.','Wanafunzi wanaohamia kutoka shule nyingine, kidato chochote':'Students joining from other schools, any form','＋ Sajili anayehamia':'＋ Register a transfer','Tafuta jina au shule':'Search name or school','Kidato':'Form','Vidato vyote':'All forms',
+'Kidato cha 1':'Form 1','Kidato cha 2':'Form 2','Kidato cha 3':'Form 3','Kidato cha 4':'Form 4','Kidato cha 5':'Form 5','Kidato cha 6':'Form 6','Shule anayotoka':'Previous school','Tarehe ya kuhamia':'Transfer date','Barua ya uhamisho':'Transfer letter','Hakuna mwanafunzi aliyehamia bado.':'No transfer student yet.',
+'Pakua kwa BEMIS-SIS':'Export to BEMIS-SIS','Hamisha wanafunzi waliosajiliwa kwenda BEMIS':'Move registered students to BEMIS','Faili la BEMIS (.xlsx)':'BEMIS file (.xlsx)','Safu 27 kwa mpangilio uleule wa faili la':'27 columns in the same order as the','la BEMIS, pamoja na karatasi ya':'BEMIS file, with the',
+'. Safu za DO_NOT_EDIT zinabaki tupu kwa wanafunzi wapya kwa sababu BEMIS ndio hutoa namba hizo.':' sheet. The DO_NOT_EDIT columns stay empty for new students because BEMIS gives those numbers.','Pakua faili la BEMIS':'Download the BEMIS file','Ripoti kamili ya mapokezi (.xlsx)':'Full admission report (.xlsx)',
+'Taarifa zote za fomu: namba ya mtihani, shule atokayo, halmashauri, mahitaji maalum, uraia, kata ya makazi na mzazi/mlezi. Pia orodha ya ambao bado hawajaripoti.':'Everything on the form: exam number, primary school, council, special needs, citizenship, home ward and parent/guardian. Also the list of those not yet reported, and transfers in.',
+'Pakua ripoti kamili':'Download the full report','Nakili jedwali (bandika Excel)':'Copy the table (paste into Excel)','Akaunti na mipangilio':'Account and settings','Toka (Sign out)':'Sign out','Walimu wanaotumia mfumo':'Teachers using the system','Inapakia…':'Loading…','Msimbo wa kujiunga kwa walimu wengine:':'Join code for other teachers:',
+'Mwalimu anafungua app, anajisajili, kisha anaandika msimbo huu. Wewe unamuidhinisha hapa.':'A teacher opens the app, signs up, then types this code. You approve them here.','Weka app kwenye simu':'Put the app on your phone','Kwenye Android (Chrome): menyu ⋮ →':'On Android (Chrome): menu ⋮ →','. Kwenye iPhone (Safari): Share →':'. On iPhone (Safari): Share →',
+'Sakinisha app sasa':'Install the app now','Mapokezi F1 imetengenezwa na Innovista Prime — mifumo ya kidijitali kwa shule na walimu Tanzania.':'Mapokezi F1 is made by Innovista Prime — digital systems for schools and teachers in Tanzania.','Sajili mwanafunzi':'Register a student','Funga':'Close',
+'Kidato anachojiunga':'Form joining','Chagua':'Choose','Mkoa / Halmashauri ya shule hiyo':"That school's region / council",'Namba ya barua ya uhamisho':'Transfer letter number','Namba ya mtihani (kama ipo)':'Exam number (if any)','Sababu ya kuhamia':'Reason for transfer','mf. Mzazi amehamishwa kazi':'e.g. Parent transferred at work',
+'mf. MBEZI SECONDARY SCHOOL':'e.g. MBEZI SECONDARY SCHOOL','mf. Kinondoni MC - Dar es Salaam':'e.g. Kinondoni MC - Dar es Salaam','mf. AB.123/456/01':'e.g. AB.123/456/01','mf. PS0204195-0008':'e.g. PS0204195-0008',
+'Jina la kwanza':'First name','Jina la kati':'Middle name','Jina la ukoo':'Surname','Mvulana (Boy)':'Boy','Msichana (Girl)':'Girl','Tarehe ya kuzaliwa':'Date of birth','Tarehe ya usajili':'Registration date','Uzito (kg)':'Weight (kg)','Urefu (cm)':'Height (cm)','Namba ya cheti cha kuzaliwa':'Birth certificate number',
+'Namba ya PREM (kama inajulikana)':'PREM number (if known)','mf. 20191785453':'e.g. 20191785453','Ana mfadhili?':'Has a sponsor?','Ndiyo':'Yes','Hapana':'No','Je,':'Does','ana ulemavu?':'have a disability?','Aina ya ulemavu':'Type of disability','mf. uoni hafifu':'e.g. low vision','anaishi katika mazingira hatarishi?':'live in a vulnerable situation?',
+'ni yatima?':'an orphan?','Amefiwa na':'Lost','Baba':'Father','Mama':'Mother','Wazazi wote':'Both parents','Uraia':'Citizenship','Msumbiji':'Mozambique','Nyingine':'Other','Kata ya makazi':'Home ward','mf. Goba - Ubungo MC - Dar es Salaam':'e.g. Goba - Ubungo MC - Dar es Salaam','Umbali kutoka nyumbani (km)':'Distance from home (km)',
+'Malazi':'Accommodation','Hakuna':'None','Bweni':'Boarding','Hosteli':'Hostel','Jina la kwanza la mlezi':"Guardian's first name",'Uhusiano':'Relationship','Namba ya simu':'Phone number','Jinsi ya mlezi':"Guardian's sex",'Me':'M','Ke':'F','Kazi':'Occupation','Barua pepe':'Email','Anwani ya posta':'Postal address','mf. S.L.P 53612 DSM':'e.g. P.O. Box 53612 DSM',
+'Nyuma':'Back','Endelea':'Next','Hifadhi usajili':'Save registration','Kupokea wanafunzi wa Kidato cha Kwanza':'Receiving Form One students','Ingia':'Sign in','Jisajili':'Sign up','Jina lako kamili':'Your full name','Nenosiri':'Password','Tumia akaunti ileile ya Laboratory Ledgers kama unayo.':'Use your Laboratory Ledgers account if you have one.',
+'Akaunti yako bado haijaunganishwa na shule. Omba msimbo wa kujiunga kwa mkuu wa shule au msimamizi wa mfumo.':'Your account is not linked to a school yet. Ask the head of school or the system admin for the join code.','Msimbo wa shule':'School code','Jiunga na shule':'Join the school','Ombi lako limepokelewa':'Your request was received',
+'Subiri msimamizi wa shule akuidhinishe, kisha bonyeza "Angalia tena".':'Wait for the school admin to approve you, then press "Check again".','Angalia tena':'Check again','Toka':'Sign out','Lugha (Language)':'Language'};
+const ATTRS=['placeholder','aria-label','title'];
+function applyStatic(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;(n=w.nextNode());){const pn=n.parentNode;if(!pn||/^(SCRIPT|STYLE|TEXTAREA)$/.test(pn.nodeName)||pn.closest('#printArea'))continue;
+    const raw=n.__sw!=null?n.__sw:n.nodeValue,t=raw.trim();if(!t)continue;
+    if(LANG==='en'){const e=DICT[t];if(e!=null){n.__sw=raw;n.nodeValue=raw.replace(t,e)}}else if(n.__sw!=null){n.nodeValue=n.__sw;delete n.__sw}}
+  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>ATTRS.forEach(a=>{if(!el.hasAttribute(a))return;const k='__sw_'+a,raw=el[k]!=null?el[k]:el.getAttribute(a);
+    if(LANG==='en'){const e=DICT[raw.trim()];if(e!=null){el[k]=raw;el.setAttribute(a,e)}}else if(el[k]!=null){el.setAttribute(a,el[k]);delete el[k]}}));
+  document.documentElement.lang=LANG;document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date());
 const fmt=s=>s?s.split('-').reverse().join('/'):'';
-const sexW=s=>s==='M'?'Mvulana':s==='F'?'Msichana':'—';
+const sexW=s=>s==='M'?L('Mvulana','Boy'):s==='F'?L('Msichana','Girl'):'—';
 const normSex=v=>{v=String(v||'').trim().toUpperCase();if(/^(M|ME|MALE|BOY|MVULANA|MV)$/.test(v))return'M';if(/^(F|KE|FEMALE|GIRL|MSICHANA|MS)$/.test(v))return'F';return''};
 const key=v=>String(v??'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const EXRE=/([A-Za-z]{1,4}\s?\d{4,10})\s*[-\/]\s*(\d{2,5})(?!\d)/;
 const exam=v=>{const m=String(v??'').match(EXRE);return m?m[1].replace(/\s/g,'').toUpperCase()+'-'+m[2]:''};
 const ageOf=dob=>{if(!dob)return'';const b=new Date(dob+'T00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a>=0?a:''};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2800)};
-const REL=[['FATHER','Baba'],['MOTHER','Mama'],['BROTHER','Kaka'],['SISTER','Dada'],['UNCLE','Mjomba / Baba mdogo'],['AUNT','Shangazi / Mama mdogo'],['GRANDFATHER','Babu'],['GRANDMOTHER','Bibi'],['NEIGHBOUR','Jirani'],['FRIENDS','Rafiki']];
+const RELW=[['FATHER','Baba','Father'],['MOTHER','Mama','Mother'],['BROTHER','Kaka','Brother'],['SISTER','Dada','Sister'],['UNCLE','Mjomba / Baba mdogo','Uncle'],['AUNT','Shangazi / Mama mdogo','Aunt'],['GRANDFATHER','Babu','Grandfather'],['GRANDMOTHER','Bibi','Grandmother'],['NEIGHBOUR','Jirani','Neighbour'],['FRIENDS','Rafiki','Friend']];
+const REL=RELW.map(r=>[r[0],r[1]]);const relName=c=>{const r=RELW.find(x=>x[0]===c);return r?L(r[1],r[2]):''};
 const RELKEY=[['AUNT','Aunt',6],['BROTHER','Brother',4],['FATHER','Father',1],['FRIENDS','Friends',11],['GRANDFATHER','Grandfather',7],['GRANDMOTHER','Grandmother',9],['MOTHER','Mother',2],['NEIGHBOUR','Neighbour',10],['SISTER','Sister',5],['UNCLE','Uncle',3]];
-$('#grel').innerHTML+=REL.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
+function relOptions(){const v=$('#grel').value;$('#grel').innerHTML=`<option value="">${L('Chagua','Choose')}</option>`+RELW.map(r=>`<option value="${r[0]}">${L(r[1],r[2])}</option>`).join('');$('#grel').value=v}relOptions();
 const WARDS=['Goba','Kibamba','Kimara','Kwembe','Mabibo','Makuburi','Makurumla','Manzese','Mbezi','Msigani','Saranga','Sinza','Ubungo','Mburahati','Ndugumbi','Msumi'].map(w=>w+' - Ubungo MC - Dar es Salaam');
-$('#dateL').textContent=new Date().toLocaleDateString('sw-TZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const dateL=()=>$('#dateL').textContent=new Date().toLocaleDateString(L('sw-TZ','en-GB'),{weekday:'long',day:'numeric',month:'long',year:'numeric'});dateL();
 
 const SB_URL='https://fdfezzqqzdqoxbkweffo.supabase.co',SB_KEY='sb_publishable_NSudMNbnzP_QavZ-icmQaw_oZcrDGGP';
 const SB=window.supabase?supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}}):null;
-let SID=null,ROLE=null,ME=null,sel=new Map(),stu=new Map();
+let SID=null,ROLE=null,ME=null,sel=new Map(),stu=new Map(),tr=new Map();
 const chk=r=>{if(r.error)throw r.error;return r};
 
 /* ---------- routing ---------- */
-const VIEWS=['mapokezi','orodha','waliosajiliwa','bemis','mipangilio'];
+const VIEWS=['mapokezi','orodha','waliosajiliwa','wanaohamia','bemis','mipangilio'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'mapokezi';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));$$('[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===v));scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 
@@ -366,29 +440,29 @@ function stats(){
   let rep=0,td=0,m=0,f=0;const t=today();
   for(const s of stu.values()){if(sel.has(s.key))rep++;if((s.createdAt||'').slice(0,10)===t){td++;s.sex==='M'?m++:f++}}
   const N=sel.size,pc=N?Math.round(rep/N*100):0;
-  $('#cSel').textContent=N;$('#cRep').textContent=stu.size;$('#cRepS').textContent=N?`${pc}% ya orodha`+(stu.size-rep?` · ${stu.size-rep} nje`:''):'—';$('#cNot').textContent=Math.max(0,N-rep);$('#cToday').textContent=td;$('#cMF').textContent=`Wavulana ${m} · Wasichana ${f}`;
-  $('#pBar').style.width=pc+'%';$('#pTxt').textContent=N?`${rep} kati ya ${N} wameripoti (${pc}%). Bado ${N-rep}.`:'Pakia orodha ya waliochaguliwa kwanza.';
-  $('#nSel').textContent=N;$('#nReg').textContent=stu.size;
+  $('#cSel').textContent=N;$('#cRep').textContent=stu.size;$('#cRepS').textContent=N?L(`${pc}% ya orodha`,`${pc}% of the list`)+(stu.size-rep?L(` · ${stu.size-rep} nje`,` · ${stu.size-rep} not on it`):''):'—';$('#cNot').textContent=Math.max(0,N-rep);$('#cToday').textContent=td;$('#cMF').textContent=L(`Wavulana ${m} · Wasichana ${f}`,`Boys ${m} · Girls ${f}`);
+  $('#pBar').style.width=pc+'%';$('#pTxt').textContent=N?L(`${rep} kati ya ${N} wameripoti (${pc}%). Bado ${N-rep}.`,`${rep} of ${N} have reported (${pc}%). ${N-rep} still to come.`):L('Pakia orodha ya waliochaguliwa kwanza.','Upload the selection list first.');
+  $('#nSel').textContent=N;$('#nReg').textContent=stu.size;$('#nTr').textContent=tr.size;
   const rec=[...stu.values()].sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,6);
-  $('#recent').innerHTML=rec.length?rec.map(s=>`<div class="row"><b>${esc(full(s))}</b><span>${esc(s.exam)}</span></div>`).join(''):'<div class="mute small" style="padding:10px 0">Bado hakuna.</div>';
+  $('#recent').innerHTML=rec.length?rec.map(s=>`<div class="row"><b>${esc(full(s))}</b><span>${esc(s.exam)}</span></div>`).join(''):`<div class="mute small" style="padding:10px 0">${L('Bado hakuna.','None yet.')}</div>`;
 }
 let sF='all',sLim=150;
 function renderSel(){
   const q=key($('#sq').value),ql=$('#sq').value.trim().toLowerCase();
   const rows=[...sel.values()].filter(r=>{const rp=stu.has(r.k);if(sF==='rep'&&!rp||sF==='not'&&rp)return false;return!ql||r.k.includes(q)||(r.sc||'').toLowerCase().includes(ql)||(r.hm||'').toLowerCase().includes(ql)});
-  $('#sc').textContent=rows.length+' wanafunzi';
-  $('#sb').innerHTML=rows.slice(0,sLim).map((r,i)=>{const s=stu.get(r.k);return`<tr><td>${i+1}</td><td><b>${esc(r.x)}</b>${s?`<div class="small mute">${esc(full(s))}</div>`:''}</td><td>${sexW(r.s)}</td><td>${esc(r.sc)}</td><td>${esc(r.hm)}</td><td>${s?'<span class="badge">Ameripoti</span>':'<span class="badge a">Bado</span>'}</td><td>${s?'':`<button class="btn sm" data-go="${esc(r.k)}">Pokea</button>`}</td></tr>`}).join('');
+  $('#sc').textContent=rows.length+L(' wanafunzi',' students');
+  $('#sb').innerHTML=rows.slice(0,sLim).map((r,i)=>{const s=stu.get(r.k);return`<tr><td>${i+1}</td><td><b>${esc(r.x)}</b>${s?`<div class="small mute">${esc(full(s))}</div>`:''}</td><td>${sexW(r.s)}</td><td>${esc(r.sc)}</td><td>${esc(r.hm)}</td><td>${s?`<span class="badge">${L('Ameripoti','Reported')}</span>`:`<span class="badge a">${L('Bado','Not yet')}</span>`}</td><td>${s?'':`<button class="btn sm" data-go="${esc(r.k)}">${L('Pokea','Receive')}</button>`}</td></tr>`}).join('');
   $('#se').classList.toggle('hide',sel.size>0);$('#smore').classList.toggle('hide',rows.length<=sLim);
 }
 let rF='all';
 function renderReg(){
   const ql=$('#rq').value.trim().toLowerCase(),q=key(ql);
   const rows=[...stu.values()].filter(s=>(rF==='all'||rF===s.sex||rF==='out'&&s.outside)&&(!ql||full(s).toLowerCase().includes(ql)||(q&&s.key.includes(q)))).sort((a,b)=>full(a).localeCompare(full(b)));
-  $('#rb').innerHTML=rows.map(s=>`<tr><td><b>${esc(s.exam)}</b>${s.outside?' <span class="badge r">Nje ya orodha</span>':''}</td><td>${esc(full(s))}</td><td>${sexW(s.sex)}</td><td class="n">${esc(ageOf(s.dob))}</td><td>${esc(s.sc||'')}</td><td>${esc([s.g?.fn,s.g?.ln].filter(Boolean).join(' '))}</td><td style="white-space:nowrap">${esc(s.g?.phone||'')}</td><td style="white-space:nowrap">${esc(fmt(s.reg))}</td><td style="white-space:nowrap"><button class="btn sm" data-ed="${esc(s.key)}">Hariri</button> <button class="btn sm danger" data-del="${esc(s.key)}">Futa</button></td></tr>`).join('');
+  $('#rb').innerHTML=rows.map(s=>`<tr><td><b>${esc(s.exam)}</b>${s.outside?` <span class="badge r">${L('Nje ya orodha','Not on the list')}</span>`:''}</td><td>${esc(full(s))}</td><td>${sexW(s.sex)}</td><td class="n">${esc(ageOf(s.dob))}</td><td>${esc(s.sc||'')}</td><td>${esc([s.g?.fn,s.g?.ln].filter(Boolean).join(' '))}</td><td style="white-space:nowrap">${esc(s.g?.phone||'')}</td><td style="white-space:nowrap">${esc(fmt(s.reg))}</td><td style="white-space:nowrap"><button class="btn sm" data-ed="${esc(s.key)}">${L('Hariri','Edit')}</button> <button class="btn sm danger" data-del="${esc(s.key)}">${L('Futa','Delete')}</button></td></tr>`).join('');
   $('#re').classList.toggle('hide',stu.size>0);
 }
 let lastQ='';
-function all(){stats();renderSel();renderReg();if(lastQ&&!$('#sheet').classList.contains('on'))lookup(lastQ)}
+function all(){stats();renderSel();renderReg();renderTr();if(lastQ&&!$('#sheet').classList.contains('on'))lookup(lastQ)}
 
 /* ---------- lookup ---------- */
 $('#findF').addEventListener('submit',e=>{e.preventDefault();lookup($('#q').value)});
@@ -396,13 +470,13 @@ function lookup(raw){
   const box=$('#res'),k=key(raw);lastQ=raw;
   if(!k){box.innerHTML='';return}
   const s=stu.get(k),r=sel.get(k);
-  if(s)return box.innerHTML=`<div class="res ok"><h3>${esc(full(s))} tayari amesajiliwa</h3><dl class="kv"><dt>Namba ya mtihani</dt><dd>${esc(s.exam)}</dd><dt>Jinsi</dt><dd>${sexW(s.sex)}</dd><dt>Umri</dt><dd>miaka ${esc(ageOf(s.dob))}</dd><dt>Shule atokayo</dt><dd>${esc(s.sc||'—')}</dd><dt>Mlezi</dt><dd>${esc([s.g?.fn,s.g?.ln].join(' '))} · ${esc(s.g?.phone||'')}</dd><dt>Tarehe ya usajili</dt><dd>${esc(fmt(s.reg))}</dd></dl><div class="acts"><button class="btn" data-ed="${esc(k)}">Hariri taarifa</button><button class="btn" data-clr>Mwanafunzi mwingine</button></div></div>`;
-  if(r)return box.innerHTML=`<div class="res w"><h3>Yupo kwenye orodha ya waliochaguliwa</h3><dl class="kv"><dt>Namba ya mtihani</dt><dd>${esc(r.x)}</dd><dt>Jinsi</dt><dd>${sexW(r.s)}</dd><dt>Shule atokayo</dt><dd>${esc(r.sc||'—')}</dd><dt>Halmashauri</dt><dd>${esc(r.hm||'—')}</dd></dl><div class="acts"><button class="btn pri" data-go="${esc(k)}">Pokea na sajili</button></div></div>`;
+  if(s)return box.innerHTML=`<div class="res ok"><h3>${esc(full(s))} ${L('tayari amesajiliwa','is already registered')}</h3><dl class="kv"><dt>${L('Namba ya mtihani','Exam number')}</dt><dd>${esc(s.exam)}</dd><dt>${L('Jinsi','Sex')}</dt><dd>${sexW(s.sex)}</dd><dt>${L('Umri','Age')}</dt><dd>${L('miaka','')} ${esc(ageOf(s.dob))}${L('',' years')}</dd><dt>${L('Shule atokayo','Primary school')}</dt><dd>${esc(s.sc||'—')}</dd><dt>${L('Mlezi','Guardian')}</dt><dd>${esc([s.g?.fn,s.g?.ln].join(' '))} · ${esc(s.g?.phone||'')}</dd><dt>${L('Tarehe ya usajili','Registration date')}</dt><dd>${esc(fmt(s.reg))}</dd></dl><div class="acts"><button class="btn" data-ed="${esc(k)}">${L('Hariri taarifa','Edit details')}</button><button class="btn" data-clr>${L('Mwanafunzi mwingine','Next student')}</button></div></div>`;
+  if(r)return box.innerHTML=`<div class="res w"><h3>${L('Yupo kwenye orodha ya waliochaguliwa','On the selection list')}</h3><dl class="kv"><dt>${L('Namba ya mtihani','Exam number')}</dt><dd>${esc(r.x)}</dd><dt>${L('Jinsi','Sex')}</dt><dd>${sexW(r.s)}</dd><dt>${L('Shule atokayo','Primary school')}</dt><dd>${esc(r.sc||'—')}</dd><dt>${L('Halmashauri','Council')}</dt><dd>${esc(r.hm||'—')}</dd></dl><div class="acts"><button class="btn pri" data-go="${esc(k)}">${L('Pokea na sajili','Receive and register')}</button></div></div>`;
   const hits=k.length>=3?[...sel.values()].filter(x=>x.k.includes(k)||x.k.endsWith(k)).slice(0,8):[];
   if(hits.length===1)return lookup(hits[0].x);
-  if(hits.length)return box.innerHTML=`<div class="res w"><h3>Namba ${hits.length} zinafanana</h3><div class="mute small">Chagua namba sahihi ya mwanafunzi:</div><div class="cand">${hits.map(h=>`<button class="btn" data-pick="${esc(h.x)}"><b>${esc(h.x)}</b><span class="mute small">${sexW(h.s)} · ${esc(h.sc)}</span></button>`).join('')}</div></div>`;
+  if(hits.length)return box.innerHTML=`<div class="res w"><h3>${L(`Namba ${hits.length} zinafanana`,`${hits.length} numbers match`)}</h3><div class="mute small">${L('Chagua namba sahihi ya mwanafunzi:',"Choose the student's correct number:")}</div><div class="cand">${hits.map(h=>`<button class="btn" data-pick="${esc(h.x)}"><b>${esc(h.x)}</b><span class="mute small">${sexW(h.s)} · ${esc(h.sc)}</span></button>`).join('')}</div></div>`;
   const ex=exam(raw);
-  box.innerHTML=`<div class="res x"><h3>Namba ${esc(ex||raw.toUpperCase())} haipo kwenye orodha</h3><p class="mute small" style="margin:4px 0 12px">${sel.size?'Hakikisha namba kwenye barua ya mwanafunzi. Kama amehamishiwa shule hii, unaweza kumsajili kama mwanafunzi wa nje ya orodha.':'Orodha ya waliochaguliwa bado haijapakiwa.'}</p><div class="acts">${ex?`<button class="btn" data-out="${esc(ex)}">Sajili hata hivyo</button>`:'<span class="mute small">Andika namba kamili kama PS0204195-0008 ili kusajili nje ya orodha.</span>'}${sel.size?'':'<a class="btn pri" href="#orodha">Pakia orodha</a>'}</div></div>`;
+  box.innerHTML=`<div class="res x"><h3>${L(`Namba ${esc(ex||raw.toUpperCase())} haipo kwenye orodha`,`Number ${esc(ex||raw.toUpperCase())} is not on the list`)}</h3><p class="mute small" style="margin:4px 0 12px">${sel.size?L('Hakikisha namba kwenye barua ya mwanafunzi. Kama amehamishiwa shule hii, unaweza kumsajili kama mwanafunzi wa nje ya orodha.',"Check the number on the student's letter. If they were sent to this school, you can register them as not on the list."):L('Orodha ya waliochaguliwa bado haijapakiwa.','The selection list has not been uploaded yet.')}</p><div class="acts">${ex?`<button class="btn" data-out="${esc(ex)}">${L('Sajili hata hivyo','Register anyway')}</button>`:`<span class="mute small">${L('Andika namba kamili kama PS0204195-0008 ili kusajili nje ya orodha.','Type the full number like PS0204195-0008 to register them off the list.')}</span>`}${sel.size?'':`<a class="btn pri" href="#orodha">${L('Pakia orodha','Upload the list')}</a>`}</div></div>`;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -410,23 +484,25 @@ document.addEventListener('click',e=>{
   if(d.pick){$('#q').value=d.pick;lookup(d.pick)}
   if(d.go){const r=sel.get(d.go);location.hash='mapokezi';$('#q').value=r.x;lookup(r.x);openForm(r.k,r.x)}
   if(d.out)openForm(key(d.out),d.out,null,true);
-  if(d.ed){const s=stu.get(d.ed);openForm(s.key,s.exam,s)}
-  if(d.del){if(d.sure)delStu(d.del);else{d.sure=1;b.textContent='Thibitisha';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Futa'}},4000)}}
+  if(d.ed){const s=stu.get(d.ed)||tr.get(d.ed);if(s)openForm(s.key,s.exam,s,false,!!s.transfer)}
+  if(d.del){if(d.sure)delStu(d.del);else{d.sure=1;b.textContent=L('Thibitisha','Confirm');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=L('Futa','Delete')}},4000)}}
 });
 
 /* ---------- form ---------- */
-const STEPS=[['Taarifa za msingi',8],['Mahitaji maalum',3],['Uraia na makazi',3],['Mzazi / mlezi',4]];
+const STEPS=[[['Taarifa za msingi','Basic details'],8],[['Mahitaji maalum','Special needs'],3],[['Uraia na makazi','Citizenship and home'],3],[['Mzazi / mlezi','Parent / guardian'],4]];
 let step=0,cur=null;
 const rv=n=>($(`input[name=${n}]:checked`)||{}).value,setR=(n,v)=>{const e=$(`input[name=${n}][value="${v}"]`);if(e)e.checked=true};
 const V=id=>$('#'+id).value.trim(),U=id=>V(id).toUpperCase();
-function openForm(k,x,ex,outside){
-  const r=sel.get(k)||{},d=ex||{},g=d.g||{};cur={k,x,ex,outside:ex?!!ex.outside:!!outside&&!sel.has(k)};
+function openForm(k,x,ex,outside,transfer){
+  const r=sel.get(k)||{},d=ex||{},g=d.g||{};cur={k,x,ex,transfer:!!transfer,outside:transfer?false:ex?!!ex.outside:!!outside&&!sel.has(k)};
+  $$('.trOnly').forEach(e=>e.classList.toggle('hide',!transfer));
   const set=(id,v)=>$('#'+id).value=v??'';
   set('fn',d.fn);set('mn',d.mn);set('ln',d.ln);set('sex',d.sex||r.s||'');set('dob',d.dob);set('reg',d.reg||today());set('wt',d.wt);set('ht',d.ht);set('bc',d.bc);set('prem',d.prem);setR('sup',d.sup||'no');
   setR('dis',d.dis||'no');set('disT',d.disT);setR('vul',d.vul||'no');setR('orp',d.orp||'no');set('orpT',d.orpT||'Baba');
   set('cit',d.cit||'Tanzania');set('ward',d.ward);set('dist',d.dist);setR('acc',d.acc||'none');
+  set('tform',d.form||'');set('tsc',transfer?d.sc:'');set('tarea',d.area);set('tlet',d.letter);set('tex',transfer?d.exam:'');set('trsn',d.reason);
   set('gfn',g.fn);set('gmn',g.mn);set('gln',g.ln);set('grel',g.rel||'');set('gph',g.phone);set('gsex',g.sex||'');set('gjob',g.job);set('gnin',g.nin);set('gem',g.email);set('gad',g.addr);
-  $('#shT').textContent=ex?'Hariri taarifa':'Sajili mwanafunzi mpya';$('#shS').textContent=x+(r.sc?' · '+r.sc:'')+(cur.outside?' · nje ya orodha':'');
+  $('#shT').textContent=ex?L('Hariri taarifa','Edit details'):transfer?L('Sajili mwanafunzi anayehamia','Register a transfer student'):L('Sajili mwanafunzi mpya','Register a new student');$('#shS').textContent=transfer?L('Kutoka shule nyingine','From another school'):x+(r.sc?' · '+r.sc:'')+(cur.outside?L(' · nje ya orodha',' · not on the list'):'');
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';go(0);sync();setTimeout(()=>$('#fn').focus(),60);
 }
 function closeForm(){$('#sheet').classList.remove('on');document.body.style.overflow=''}
@@ -437,15 +513,16 @@ function cnt(i){
   if(i===2)return[V('cit'),V('ward'),V('dist')!==''].filter(Boolean).length;
   return[V('gfn'),V('gln'),V('grel'),V('gph')].filter(Boolean).length;
 }
-function drawSteps(){$('#steps').innerHTML=STEPS.map(([t,n],i)=>`<button type="button" class="st ${i===step?'on':''} ${i!==step&&cnt(i)>=n?'dn':''}" data-st="${i}"><i>${i!==step&&cnt(i)>=n?'✓':i+1}</i><span><b>${t}</b><small>${cnt(i)}/${n}</small></span></button>`).join('')}
+function drawSteps(){$('#steps').innerHTML=STEPS.map(([[tsw,ten],n],i)=>{const t=L(tsw,ten);return `<button type="button" class="st ${i===step?'on':''} ${i!==step&&cnt(i)>=n?'dn':''}" data-st="${i}"><i>${i!==step&&cnt(i)>=n?'✓':i+1}</i><span><b>${t}</b><small>${cnt(i)}/${n}</small></span></button>`}).join('')}
 function go(i){step=i;$$('.pane').forEach(p=>p.classList.toggle('hide',+p.dataset.p!==i));$('#bk').disabled=!i;$('#nx').classList.toggle('hide',i===3);$('#sv').classList.toggle('hide',i!==3);$('#err').textContent='';$('.body').scrollTop=0;drawSteps()}
 function check(i){
-  if(i===0){if(!V('fn')||!V('mn')||!V('ln'))return'Jaza majina yote matatu ya mwanafunzi.';if(!V('sex'))return'Chagua jinsi.';if(!V('dob'))return'Weka tarehe ya kuzaliwa.';const a=ageOf(V('dob'));if(a===''||a<9||a>25)return`Tarehe ya kuzaliwa si sahihi (umri ${a}).`;if(!V('reg'))return'Weka tarehe ya usajili.';const w=+V('wt'),h=+V('ht');if(!w||w<15||w>150)return'Uzito uwe kati ya kg 15 na 150.';if(!h||h<90||h>220)return'Urefu uwe kati ya cm 90 na 220.';if(V('prem')&&!/^\d{8,12}$/.test(V('prem')))return'Namba ya PREM iwe tarakimu 8 hadi 12.'}
-  if(i===2){if(!V('ward'))return'Jaza kata ya makazi.';if(V('dist')===''||+V('dist')<0)return'Jaza umbali kutoka nyumbani.'}
-  if(i===3){if(!V('gfn')||!V('gln'))return'Jaza jina la kwanza na la ukoo la mlezi.';if(!V('grel'))return'Chagua uhusiano wa mlezi.';if(!/^(\+?255|0)?\d{9}$/.test(V('gph').replace(/[\s-]/g,'')))return'Namba ya simu si sahihi (mf. 0716 643637).';if(V('gem')&&!/^\S+@\S+\.\S+$/.test(V('gem')))return'Barua pepe si sahihi.'}
+  if(i===0){if(cur&&cur.transfer){if(!V('tform'))return L('Chagua kidato anachojiunga.','Choose the form they are joining.');if(!V('tsc'))return L('Andika shule anayotoka.','Type the school they come from.');if(V('tex')&&!exam(V('tex')))return L('Namba ya mtihani si sahihi (mf. PS0204195-0008).','The exam number is not valid (e.g. PS0204195-0008).')}
+    if(!V('fn')||!V('mn')||!V('ln'))return L('Jaza majina yote matatu ya mwanafunzi.',"Fill in all three of the student's names.");if(!V('sex'))return L('Chagua jinsi.','Choose the sex.');if(!V('dob'))return L('Weka tarehe ya kuzaliwa.','Enter the date of birth.');const a=ageOf(V('dob'));if(a===''||a<9||a>25)return L(`Tarehe ya kuzaliwa si sahihi (umri ${a}).`,`The date of birth is not right (age ${a}).`);if(!V('reg'))return L('Weka tarehe ya usajili.','Enter the registration date.');const w=+V('wt'),h=+V('ht');if(!w||w<15||w>150)return L('Uzito uwe kati ya kg 15 na 150.','Weight must be between 15 and 150 kg.');if(!h||h<90||h>220)return L('Urefu uwe kati ya cm 90 na 220.','Height must be between 90 and 220 cm.');if(V('prem')&&!/^\d{8,12}$/.test(V('prem')))return L('Namba ya PREM iwe tarakimu 8 hadi 12.','The PREM number must be 8 to 12 digits.')}
+  if(i===2){if(!V('ward'))return L('Jaza kata ya makazi.','Fill in the home ward.');if(V('dist')===''||+V('dist')<0)return L('Jaza umbali kutoka nyumbani.','Fill in the distance from home.')}
+  if(i===3){if(!V('gfn')||!V('gln'))return L('Jaza jina la kwanza na la ukoo la mlezi.',"Fill in the guardian's first name and surname.");if(!V('grel'))return L('Chagua uhusiano wa mlezi.',"Choose the guardian's relationship.");if(!/^(\+?255|0)?\d{9}$/.test(V('gph').replace(/[\s-]/g,'')))return L('Namba ya simu si sahihi (mf. 0716 643637).','The phone number is not valid (e.g. 0716 643637).');if(V('gem')&&!/^\S+@\S+\.\S+$/.test(V('gem')))return L('Barua pepe si sahihi.','The email is not valid.')}
   return'';
 }
-function sync(){const a=ageOf(V('dob'));$('#age').textContent=`Umri: miaka ${a}`;$('#age').classList.toggle('hide',a==='');$('#disW').classList.toggle('hide',rv('dis')!=='yes');$('#orpW').classList.toggle('hide',rv('orp')!=='yes');$$('.nm').forEach(e=>e.textContent=[U('fn'),U('mn'),U('ln')].join(' ').trim()||'mwanafunzi');drawSteps()}
+function sync(){const a=ageOf(V('dob'));$('#age').textContent=L(`Umri: miaka ${a}`,`Age: ${a} years`);$('#age').classList.toggle('hide',a==='');$('#disW').classList.toggle('hide',rv('dis')!=='yes');$('#orpW').classList.toggle('hide',rv('orp')!=='yes');$$('.nm').forEach(e=>e.textContent=[U('fn'),U('mn'),U('ln')].join(' ').trim()||L('mwanafunzi','the student'));drawSteps()}
 $('.sbox').addEventListener('input',sync);$('.sbox').addEventListener('change',sync);
 $$('#fn,#mn,#ln,#gfn,#gmn,#gln').forEach(el=>el.addEventListener('blur',()=>el.value=el.value.trim().toUpperCase()));
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const t=+b.dataset.st;for(let i=0;i<t;i++){const m=check(i);if(m){go(i);$('#err').textContent=m;return}}go(t)});
@@ -453,18 +530,21 @@ $('#nx').onclick=()=>{const m=check(step);if(m)return $('#err').textContent=m;go
 $('#bk').onclick=()=>go(Math.max(0,step-1));
 $('#sv').onclick=async()=>{
   for(let i=0;i<4;i++){const m=check(i);if(m){go(i);$('#err').textContent=m;return}}
-  if(!SID)return $('#err').textContent='Hujaingia kwenye mfumo.';
+  if(!SID)return $('#err').textContent=L('Hujaingia kwenye mfumo.','You are not signed in.');
   const r=sel.get(cur.k)||{},now=new Date().toISOString();
   const rec={key:cur.k,exam:cur.x,prem:V('prem'),fn:U('fn'),mn:U('mn'),ln:U('ln'),sex:V('sex'),dob:V('dob'),reg:V('reg'),wt:+V('wt'),ht:+V('ht'),bc:V('bc'),sup:rv('sup'),dis:rv('dis'),disT:rv('dis')==='yes'?V('disT'):'',vul:rv('vul'),orp:rv('orp'),orpT:rv('orp')==='yes'?V('orpT'):'',cit:V('cit'),ward:V('ward'),dist:+V('dist'),acc:rv('acc'),
     g:{fn:U('gfn'),mn:U('gmn'),ln:U('gln'),rel:V('grel'),phone:V('gph'),sex:V('gsex'),job:V('gjob'),nin:V('gnin'),email:V('gem'),addr:V('gad')},
     sc:r.sc||cur.ex?.sc||'',hm:r.hm||cur.ex?.hm||'',outside:cur.outside,cls:'FORM ONE',createdAt:cur.ex?.createdAt||now,updatedAt:now};
-  const b=$('#sv');b.disabled=true;b.textContent='Inahifadhi…';
-  try{chk(await SB.from('f1_students').upsert({school_id:SID,k:cur.k,data:rec}));stu.set(cur.k,rec);closeForm();lastQ='';$('#q').value='';all();
-    $('#res').innerHTML=`<div class="res ok"><h3>${esc(full(rec))} amesajiliwa</h3><p class="mute small" style="margin:4px 0 12px">${esc(rec.exam)} sasa ni mwanafunzi wa Kidato cha Kwanza Kinzudi.</p><div class="acts"><button class="btn pri" data-clr>Pokea anayefuata</button></div></div>`;toast('Usajili umehifadhiwa');$('#q').focus();
-  }catch(e){$('#err').textContent=e?.code==='quota_exceeded'?'Hifadhi imejaa.':`Imeshindikana kuhifadhi: ${e?.message||'kosa'}. Hakikisha una mtandao.`}
-  b.disabled=false;b.textContent='Hifadhi usajili';
+  if(cur.transfer){const f=+V('tform');Object.assign(rec,{transfer:true,form:f,cls:['','FORM ONE','FORM TWO','FORM THREE','FORM FOUR','FORM FIVE','FORM SIX'][f],sc:U('tsc'),hm:'',area:V('tarea'),letter:V('tlet'),reason:V('trsn'),exam:exam(V('tex')),outside:false})}
+  const b=$('#sv');b.disabled=true;b.textContent=L('Inahifadhi…','Saving…');
+  try{chk(await SB.from('f1_students').upsert({school_id:SID,k:cur.k,data:rec}));
+    if(cur.transfer){tr.set(cur.k,rec);closeForm();all();toast(L('Mwanafunzi anayehamia amehifadhiwa','Transfer student saved'))}
+    else{stu.set(cur.k,rec);closeForm();lastQ='';$('#q').value='';all();
+    $('#res').innerHTML=`<div class="res ok"><h3>${esc(full(rec))} ${L('amesajiliwa','is registered')}</h3><p class="mute small" style="margin:4px 0 12px">${esc(rec.exam)} ${L('sasa ni mwanafunzi wa Kidato cha Kwanza','is now a Form One student at')} ${esc($('#schoolTop').textContent)}.</p><div class="acts"><button class="btn pri" data-clr>${L('Pokea anayefuata','Receive the next one')}</button></div></div>`;toast(L('Usajili umehifadhiwa','Registration saved'));$('#q').focus()}
+  }catch(e){$('#err').textContent=e?.code==='quota_exceeded'?L('Hifadhi imejaa.','Storage is full.'):L(`Imeshindikana kuhifadhi: ${e?.message||'kosa'}. Hakikisha una mtandao.`,`Could not save: ${e?.message||'error'}. Check your internet.`)}
+  b.disabled=false;b.textContent=L('Hifadhi usajili','Save registration');
 };
-async function delStu(k){try{chk(await SB.from('f1_students').delete().eq('school_id',SID).eq('k',k));stu.delete(k);all();toast('Amefutwa')}catch(e){toast('Imeshindikana kufuta')}}
+async function delStu(k){try{chk(await SB.from('f1_students').delete().eq('school_id',SID).eq('k',k));stu.delete(k);tr.delete(k);all();toast(L('Amefutwa','Deleted'))}catch(e){toast(L('Imeshindikana kufuta','Could not delete'))}}
 
 /* ---------- selection upload ---------- */
 let pending=[];const drop=$('#drop');
@@ -472,11 +552,11 @@ let pending=[];const drop=$('#drop');
 ['dragleave','drop'].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)readFile(f)});
 $('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)readFile(f);e.target.value=''});
-$('#pasteB').onclick=()=>preview(parseLines($('#paste').value.split(/\r?\n/)),'maandishi uliyobandika');
+$('#pasteB').onclick=()=>preview(parseLines($('#paste').value.split(/\r?\n/)),L('maandishi uliyobandika','the pasted text'));
 const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const needXLSX=async()=>{if(!window.XLSX)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')};
 async function readFile(f){
-  $('#pv').innerHTML=`<div class="pv">Inasoma ${esc(f.name)}…</div>`;
+  $('#pv').innerHTML=`<div class="pv">${L('Inasoma','Reading')} ${esc(f.name)}…</div>`;
   try{
     if(/\.pdf$/i.test(f.name)){
       if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js')}
@@ -488,7 +568,7 @@ async function readFile(f){
     await needXLSX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});let rows=[];
     for(const n of wb.SheetNames)rows=rows.concat(parseGrid(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''})));
     preview(rows,f.name);
-  }catch(e){$('#pv').innerHTML=`<div class="pv">Imeshindikana kusoma faili: ${esc(e?.message||e)}</div>`}
+  }catch(e){$('#pv').innerHTML=`<div class="pv">${L('Imeshindikana kusoma faili','Could not read the file')}: ${esc(e?.message||e)}</div>`}
 }
 const isSchool=t=>/primary|school|p\/s|shule|academy|english medium/i.test(t),isCouncil=t=>/\b(MC|DC|TC|CC)\b|municipal|district|town|city|halmashauri/i.test(t);
 function parseGrid(g){
@@ -511,27 +591,87 @@ function parseLines(lines){
 function preview(rows,src){
   const m=new Map();let dup=0;for(const r of rows){if(m.has(r.k)){dup++;const o=m.get(r.k);m.set(r.k,{...o,s:o.s||r.s,sc:o.sc||r.sc,hm:o.hm||r.hm})}else m.set(r.k,r)}
   pending=[...m.values()];
-  if(!pending.length)return $('#pv').innerHTML=`<div class="pv"><b>Hakuna namba ya mtihani iliyopatikana</b> kwenye ${esc(src)}. Namba zinatakiwa kuwa kama PS0204195-0008.</div>`;
+  if(!pending.length)return $('#pv').innerHTML=L(`<div class="pv"><b>Hakuna namba ya mtihani iliyopatikana</b> kwenye ${esc(src)}. Namba zinatakiwa kuwa kama PS0204195-0008.</div>`,`<div class="pv"><b>No exam number was found</b> in ${esc(src)}. Numbers should look like PS0204195-0008.</div>`);
   const M=pending.filter(r=>r.s==='M').length,F=pending.filter(r=>r.s==='F').length,nw=pending.filter(r=>!sel.has(r.k)).length;
-  $('#pv').innerHTML=`<div class="pv"><b>Wanafunzi ${pending.length} wamepatikana</b> kutoka ${esc(src)}: wavulana ${M}, wasichana ${F}${pending.length-M-F?`, jinsi haijulikani ${pending.length-M-F}`:''}. Wapya ${nw}${pending.length-nw?`, waliokuwepo ${pending.length-nw}`:''}${dup?`, waliojirudia ${dup}`:''}.
-  <div class="scroll" style="margin:10px 0"><table><tr><th>Namba ya mtihani</th><th>Jinsi</th><th>Shule atokayo</th><th>Halmashauri</th></tr>${pending.slice(0,5).map(r=>`<tr><td>${esc(r.x)}</td><td>${sexW(r.s)}</td><td>${esc(r.sc)}</td><td>${esc(r.hm)}</td></tr>`).join('')}</table></div>
-  <div class="acts"><button class="btn pri" id="pAdd">Hifadhi kwenye orodha</button>${sel.size?'<button class="btn" id="pRep">Badilisha orodha yote</button>':''}<button class="btn" id="pNo">Ghairi</button></div><div class="mute small" id="pMsg" style="margin-top:8px"></div></div>`;
+  $('#pv').innerHTML=`<div class="pv">${L(`<b>Wanafunzi ${pending.length} wamepatikana</b> kutoka ${esc(src)}: wavulana ${M}, wasichana ${F}${pending.length-M-F?`, jinsi haijulikani ${pending.length-M-F}`:''}. Wapya ${nw}${pending.length-nw?`, waliokuwepo ${pending.length-nw}`:''}${dup?`, waliojirudia ${dup}`:''}.`,`<b>${pending.length} students found</b> in ${esc(src)}: boys ${M}, girls ${F}${pending.length-M-F?`, sex unknown ${pending.length-M-F}`:''}. New ${nw}${pending.length-nw?`, already there ${pending.length-nw}`:''}${dup?`, repeated ${dup}`:''}.`)}
+  <div class="scroll" style="margin:10px 0"><table><tr><th>${L('Namba ya mtihani','Exam number')}</th><th>${L('Jinsi','Sex')}</th><th>${L('Shule atokayo','Primary school')}</th><th>${L('Halmashauri','Council')}</th></tr>${pending.slice(0,5).map(r=>`<tr><td>${esc(r.x)}</td><td>${sexW(r.s)}</td><td>${esc(r.sc)}</td><td>${esc(r.hm)}</td></tr>`).join('')}</table></div>
+  <div class="acts"><button class="btn pri" id="pAdd">${L('Hifadhi kwenye orodha','Save to the list')}</button>${sel.size?`<button class="btn" id="pRep">${L('Badilisha orodha yote','Replace the whole list')}</button>`:''}<button class="btn" id="pNo">${L('Ghairi','Cancel')}</button></div><div class="mute small" id="pMsg" style="margin-top:8px"></div></div>`;
   $('#pAdd').onclick=()=>saveSel(false);if($('#pRep'))$('#pRep').onclick=()=>saveSel(true);$('#pNo').onclick=()=>{pending=[];$('#pv').innerHTML=''};
 }
 async function saveSel(replace){
-  if(!SID)return $('#pMsg').textContent='Hujaingia kwenye mfumo.';
+  if(!SID)return $('#pMsg').textContent=L('Hujaingia kwenye mfumo.','You are not signed in.');
   const m=replace?new Map():new Map(sel);for(const r of pending){const o=m.get(r.k)||{};m.set(r.k,{x:r.x,k:r.k,s:r.s||o.s||'',sc:r.sc||o.sc||'',hm:r.hm||o.hm||''})}
   const arr=[...m.values()],N=500;$$('#pv button').forEach(b=>b.disabled=true);
   try{if(replace)chk(await SB.from('f1_selection').delete().eq('school_id',SID));
-    for(let i=0;i*N<arr.length;i++){$('#pMsg').textContent=`Inahifadhi sehemu ${i+1} ya ${Math.ceil(arr.length/N)}…`;chk(await SB.from('f1_selection').upsert(arr.slice(i*N,i*N+N).map(r=>({school_id:SID,k:r.k,x:r.x,s:r.s,sc:r.sc,hm:r.hm}))))}
-    sel=m;pending=[];$('#pv').innerHTML=`<div class="pv ok">Orodha imehifadhiwa: wanafunzi ${m.size} waliochaguliwa.</div>`;all();toast('Orodha imehifadhiwa');
-  }catch(e){$('#pMsg').textContent=`Imeshindikana kuhifadhi: ${e?.message||'kosa'}. Jaribu tena.`;$$('#pv button').forEach(b=>b.disabled=false)}
+    for(let i=0;i*N<arr.length;i++){$('#pMsg').textContent=L(`Inahifadhi sehemu ${i+1} ya ${Math.ceil(arr.length/N)}…`,`Saving part ${i+1} of ${Math.ceil(arr.length/N)}…`);chk(await SB.from('f1_selection').upsert(arr.slice(i*N,i*N+N).map(r=>({school_id:SID,k:r.k,x:r.x,s:r.s,sc:r.sc,hm:r.hm}))))}
+    sel=m;pending=[];$('#pv').innerHTML=`<div class="pv ok">${L(`Orodha imehifadhiwa: wanafunzi ${m.size} waliochaguliwa.`,`List saved: ${m.size} selected students.`)}</div>`;all();toast(L('Orodha imehifadhiwa','List saved'));
+  }catch(e){$('#pMsg').textContent=L(`Imeshindikana kuhifadhi: ${e?.message||'kosa'}. Jaribu tena.`,`Could not save: ${e?.message||'error'}. Try again.`);$$('#pv button').forEach(b=>b.disabled=false)}
 }
-$('#wipe').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bonyeza tena kuthibitisha';return}try{chk(await SB.from('f1_selection').delete().eq('school_id',SID));sel=new Map();all();b.textContent='Imefutwa'}catch(x){b.textContent='Imeshindikana'}};
+$('#wipe').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=L('Bonyeza tena kuthibitisha','Press again to confirm');return}try{chk(await SB.from('f1_selection').delete().eq('school_id',SID));sel=new Map();all();b.textContent=L('Imefutwa','Deleted')}catch(x){b.textContent=L('Imeshindikana','Failed')}};
 $('#sq').addEventListener('input',()=>{sLim=150;renderSel()});$('#smore').onclick=()=>{sLim+=300;renderSel()};
 $('#sf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;sF=b.dataset.f;$$('#sf button').forEach(x=>x.classList.toggle('on',x===b));sLim=150;renderSel()});
 $('#rf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;rF=b.dataset.f;$$('#rf button').forEach(x=>x.classList.toggle('on',x===b));renderReg()});
 $('#rq').addEventListener('input',renderReg);
+
+/* ---------- wanaohamia (transfers in) ---------- */
+let tF='all';
+const trSorted=()=>[...tr.values()].sort((a,b)=>(a.form||0)-(b.form||0)||full(a).localeCompare(full(b)));
+function renderTr(){
+  const ql=$('#tq').value.trim().toLowerCase(),fk=$('#tk').value;
+  const rows=trSorted().filter(s=>(tF==='all'||tF===s.sex)&&(!fk||String(s.form)===fk)&&(!ql||full(s).toLowerCase().includes(ql)||(s.sc||'').toLowerCase().includes(ql)));
+  $('#tb').innerHTML=rows.map(s=>`<tr><td><b>${esc(full(s))}</b></td><td>${sexW(s.sex)}</td><td>${L('Kidato cha','Form')} ${esc(s.form)}</td><td>${esc(s.sc||'')}${s.area?`<div class="small mute">${esc(s.area)}</div>`:''}</td><td style="white-space:nowrap">${esc(fmt(s.reg))}</td><td>${esc(s.letter||'')}</td><td>${esc([s.g?.fn,s.g?.ln].filter(Boolean).join(' '))}</td><td style="white-space:nowrap">${esc(s.g?.phone||'')}</td><td style="white-space:nowrap"><button class="btn sm" data-ed="${esc(s.key)}">${L('Hariri','Edit')}</button> <button class="btn sm danger" data-del="${esc(s.key)}">${L('Futa','Delete')}</button></td></tr>`).join('');
+  $('#te').classList.toggle('hide',tr.size>0);
+  const A=[...tr.values()],c=(t,v,sub,col)=>`<div class="card"${col?` style="--c:${col}"`:''}><div class="k">${t}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+  const mo=new Date().toISOString().slice(0,7);
+  $('#trCards').innerHTML=c(L('Wanaohamia wote','All transfers in'),A.length,L(`Wavulana ${A.filter(s=>s.sex==='M').length} · Wasichana ${A.filter(s=>s.sex==='F').length}`,`Boys ${A.filter(s=>s.sex==='M').length} · Girls ${A.filter(s=>s.sex==='F').length}`))
+    +c(L('Mwezi huu','This month'),A.filter(s=>(s.reg||'').slice(0,7)===mo).length,L('waliohamia','joined'),'var(--green)')
+    +c(L('Kidato cha 1–2','Form 1–2'),A.filter(s=>s.form<=2).length,L('O-level ya chini','lower O-level'),'var(--amber)')
+    +c(L('Kidato cha 3–4','Form 3–4'),A.filter(s=>s.form>=3&&s.form<=4).length,L('O-level ya juu','upper O-level'),'var(--yel)');
+}
+$('#tf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;tF=b.dataset.f;$$('#tf button').forEach(x=>x.classList.toggle('on',x===b));renderTr()});
+$('#tq').addEventListener('input',renderTr);$('#tk').addEventListener('change',renderTr);
+$('#trNew').onclick=()=>{const k='TR'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();openForm(k,'',null,false,true)};
+function trRows(){
+  return[L(['Na.','Jina kamili','Jinsi','Kidato','Shule anayotoka','Mkoa / halmashauri','Tarehe ya kuhamia','Barua ya uhamisho','Sababu','Namba ya mtihani','Tarehe ya kuzaliwa','Mlezi','Uhusiano','Simu ya mlezi'],['No.','Full name','Sex','Form','Previous school','Region / council','Transfer date','Transfer letter','Reason','Exam number','Date of birth','Guardian','Relationship','Guardian phone']),
+    ...trSorted().map((s,i)=>{const g=s.g||{};return[i+1,full(s),sexW(s.sex),s.form,s.sc||'',s.area||'',fmt(s.reg),s.letter||'',s.reason||'',s.exam||'',fmt(s.dob),[g.fn,g.mn,g.ln].filter(Boolean).join(' '),relName(g.rel),g.phone||'']})];
+}
+
+/* ---------- ripoti za PDF (PDF reports): printed from the page; choose "Save as PDF" ---------- */
+function printDoc(title,sub,body){
+  const sn=$('#schoolTop').textContent||'',d=new Date();
+  $('#printArea').innerHTML=`<div class="ph"><b>${esc(sn.toUpperCase())}</b><span>${esc(title)}</span>${sub?`<small>${esc(sub)}</small>`:''}</div>${body}<div class="foot"><span>${L('Imechapishwa','Printed')} ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}</span><span>Mapokezi F1 · Innovista Prime</span></div>`;
+  setTimeout(()=>print(),50);
+}
+const sexSum=(rows,extra)=>{const M=rows.filter(s=>s.sex==='M').length,F=rows.filter(s=>s.sex==='F').length;
+  return `<table class="sum"><thead><tr><th></th><th class="n">${L('Wavulana','Boys')}</th><th class="n">${L('Wasichana','Girls')}</th><th class="n">${L('Jumla','Total')}</th></tr></thead><tbody>
+  ${(extra||[]).map(([t,g])=>`<tr><td>${t}</td><td class="n">${g.filter(s=>s.sex==='M').length}</td><td class="n">${g.filter(s=>s.sex==='F').length}</td><td class="n">${g.length}</td></tr>`).join('')}
+  <tr class="grand"><td>${L('Jumla','Total')}</td><td class="n">${M}</td><td class="n">${F}</td><td class="n">${rows.length}</td></tr></tbody></table>`};
+$('#pdfReg').onclick=()=>{
+  const R=sorted();if(!R.length)return toast(L('Hakuna mwanafunzi aliyesajiliwa bado.','No student registered yet.'));
+  const on=R.filter(s=>!s.outside),out=R.filter(s=>s.outside);
+  const body=sexSum(R,[[L('Kwenye orodha ya TAMISEMI','On the TAMISEMI list'),on],[L('Nje ya orodha','Not on the list'),out]])+
+   `<table><thead><tr><th class="n">${L('Na.','No.')}</th><th>${L('Namba ya mtihani','Exam number')}</th><th>${L('Jina kamili','Full name')}</th><th>${L('Jinsi','Sex')}</th><th class="n">${L('Umri','Age')}</th><th>${L('Shule atokayo','Primary school')}</th><th>${L('Mlezi','Guardian')}</th><th>${L('Simu ya mlezi','Guardian phone')}</th><th>${L('Tarehe ya usajili','Registration date')}</th></tr></thead><tbody>
+   ${R.map((s,i)=>`<tr><td class="n">${i+1}</td><td>${esc(s.exam)}${s.outside?' *':''}</td><td>${esc(full(s))}</td><td>${s.sex==='M'?L('Me','M'):s.sex==='F'?L('Ke','F'):''}</td><td class="n">${esc(ageOf(s.dob))}</td><td>${esc(s.sc||'')}</td><td>${esc([s.g?.fn,s.g?.ln].filter(Boolean).join(' '))}</td><td>${esc(s.g?.phone||'')}</td><td>${esc(fmt(s.reg))}</td></tr>`).join('')}</tbody></table>
+   ${out.length?`<p style="font-size:9pt;margin:6px 0 0">* ${L('Nje ya orodha ya waliochaguliwa','Not on the selection list')}</p>`:''}`;
+  printDoc(L('ORODHA YA WANAFUNZI WALIOPOKELEWA KIDATO CHA KWANZA','FORM ONE STUDENTS RECEIVED'),L(`Waliopokelewa ${R.length} · Wavulana ${R.filter(s=>s.sex==='M').length} · Wasichana ${R.filter(s=>s.sex==='F').length}`+(sel.size?` · Waliochaguliwa ${sel.size}`:''),`Received ${R.length} · Boys ${R.filter(s=>s.sex==='M').length} · Girls ${R.filter(s=>s.sex==='F').length}`+(sel.size?` · Selected ${sel.size}`:'')),body);
+};
+$('#pdfTr').onclick=()=>{
+  const R=trSorted();if(!R.length)return toast(L('Hakuna mwanafunzi aliyehamia bado.','No transfer student yet.'));
+  const forms=[...new Set(R.map(s=>s.form))].sort();
+  const body=sexSum(R,forms.map(f=>[L('Kidato cha ','Form ')+f,R.filter(s=>s.form===f)]))+
+   `<table><thead><tr><th class="n">${L('Na.','No.')}</th><th>${L('Jina kamili','Full name')}</th><th>${L('Jinsi','Sex')}</th><th>${L('Kidato','Form')}</th><th>${L('Shule anayotoka','Previous school')}</th><th>${L('Tarehe ya kuhamia','Transfer date')}</th><th>${L('Barua ya uhamisho','Transfer letter')}</th><th>${L('Mlezi','Guardian')}</th><th>${L('Simu ya mlezi','Guardian phone')}</th></tr></thead><tbody>
+   ${R.map((s,i)=>`<tr><td class="n">${i+1}</td><td>${esc(full(s))}</td><td>${s.sex==='M'?L('Me','M'):s.sex==='F'?L('Ke','F'):''}</td><td>${esc(s.form)}</td><td>${esc(s.sc||'')}${s.area?' ('+esc(s.area)+')':''}</td><td>${esc(fmt(s.reg))}</td><td>${esc(s.letter||'')}</td><td>${esc([s.g?.fn,s.g?.ln].filter(Boolean).join(' '))}</td><td>${esc(s.g?.phone||'')}</td></tr>`).join('')}</tbody></table>`;
+  printDoc(L('ORODHA YA WANAFUNZI WANAOHAMIA KUTOKA SHULE NYINGINE','STUDENTS TRANSFERRED IN FROM OTHER SCHOOLS'),L(`Wanaohamia ${R.length} · Wavulana ${R.filter(s=>s.sex==='M').length} · Wasichana ${R.filter(s=>s.sex==='F').length}`,`Transfers in ${R.length} · Boys ${R.filter(s=>s.sex==='M').length} · Girls ${R.filter(s=>s.sex==='F').length}`),body);
+};
+
+/* ---------- language switch ---------- */
+function meLine(){if(ME)$('#meL').textContent=`${ME.full_name||ME.email} · ${ME.email} · ${ROLE==='admin'?L('Msimamizi','Admin'):L('Mwalimu','Teacher')}`}
+function setLang(l){LANG=l;try{localStorage.setItem('mapokezi_lang',l)}catch(e){}
+  all();relOptions();dateL();conn.querySelector('span').textContent=L(lastC[0],lastC[1]);meLine();if(SID)members();
+  if($('#sheet').classList.contains('on')){drawSteps();sync();$('#sv').textContent=L('Hifadhi usajili','Save registration')}
+  $('#lGo').textContent=mode==='up'?L('Fungua akaunti','Create account'):L('Ingia','Sign in');
+  applyStatic();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
 
 /* ---------- export ---------- */
 const sorted=()=>[...stu.values()].sort((a,b)=>full(a).localeCompare(full(b)));
@@ -540,37 +680,37 @@ function bemisRows(){
   return[H,...sorted().map(s=>{const g=s.g||{};return['',s.prem||'','','','',g.fn,g.mn||g.fn,g.ln,g.phone,g.nin||'',g.sex||'',g.job||'Not Specified',g.email||'',g.addr||'',g.rel,s.bc||'',s.fn,s.mn,s.ln,s.sex==='M'?'Boy':'Girl',s.dob,s.reg,String(s.wt),String(s.ht),String(s.dist),String(s.acc==='boarding'),String(s.acc==='hostel')]})];
 }
 function fullRows(){
-  const yn=v=>v==='yes'?'Ndiyo':'Hapana';
-  return[['Namba ya mtihani','PREM','Jina la kwanza','Jina la kati','Jina la ukoo','Jinsi','Tarehe ya kuzaliwa','Umri','Cheti cha kuzaliwa','Tarehe ya usajili','Uzito (kg)','Urefu (cm)','Mfadhili','Ulemavu','Aina ya ulemavu','Mazingira hatarishi','Yatima','Amefiwa na','Uraia','Kata ya makazi','Umbali (km)','Malazi','Shule atokayo','Halmashauri','Mlezi','Uhusiano','Simu ya mlezi','Kazi ya mlezi','Barua pepe','Anwani','Hali'],
-   ...sorted().map(s=>{const g=s.g||{};return[s.exam,s.prem||'',s.fn,s.mn,s.ln,sexW(s.sex),fmt(s.dob),ageOf(s.dob),s.bc||'',fmt(s.reg),s.wt,s.ht,yn(s.sup),yn(s.dis),s.disT||'',yn(s.vul),yn(s.orp),s.orpT||'',s.cit,s.ward,s.dist,{none:'Hakuna',boarding:'Bweni',hostel:'Hosteli'}[s.acc]||'',s.sc||'',s.hm||'',[g.fn,g.mn,g.ln].filter(Boolean).join(' '),(REL.find(r=>r[0]===g.rel)||[,''])[1],g.phone,g.job||'',g.email||'',g.addr||'',s.outside?'Nje ya orodha':'Kwenye orodha']})];
+  const yn=v=>v==='yes'?L('Ndiyo','Yes'):L('Hapana','No');
+  return[L(['Namba ya mtihani','PREM','Jina la kwanza','Jina la kati','Jina la ukoo','Jinsi','Tarehe ya kuzaliwa','Umri','Cheti cha kuzaliwa','Tarehe ya usajili','Uzito (kg)','Urefu (cm)','Mfadhili','Ulemavu','Aina ya ulemavu','Mazingira hatarishi','Yatima','Amefiwa na','Uraia','Kata ya makazi','Umbali (km)','Malazi','Shule atokayo','Halmashauri','Mlezi','Uhusiano','Simu ya mlezi','Kazi ya mlezi','Barua pepe','Anwani','Hali'],['Exam number','PREM','First name','Middle name','Surname','Sex','Date of birth','Age','Birth certificate','Registration date','Weight (kg)','Height (cm)','Sponsor','Disability','Type of disability','Vulnerable','Orphan','Lost','Citizenship','Home ward','Distance (km)','Accommodation','Primary school','Council','Guardian','Relationship','Guardian phone','Guardian occupation','Email','Address','Status']),
+   ...sorted().map(s=>{const g=s.g||{};return[s.exam,s.prem||'',s.fn,s.mn,s.ln,sexW(s.sex),fmt(s.dob),ageOf(s.dob),s.bc||'',fmt(s.reg),s.wt,s.ht,yn(s.sup),yn(s.dis),s.disT||'',yn(s.vul),yn(s.orp),s.orpT||'',s.cit,s.ward,s.dist,{none:L('Hakuna','None'),boarding:L('Bweni','Boarding'),hostel:L('Hosteli','Hostel')}[s.acc]||'',s.sc||'',s.hm||'',[g.fn,g.mn,g.ln].filter(Boolean).join(' '),relName(g.rel),g.phone,g.job||'',g.email||'',g.addr||'',s.outside?L('Nje ya orodha','Not on the list'):L('Kwenye orodha','On the list')]})];
 }
 async function save(name,wb){
-  if(!stu.size)return $('#xm').textContent='Hakuna mwanafunzi aliyesajiliwa bado.';
-  try{XLSX.writeFile(wb,name);$('#xm').textContent='Faili limepakuliwa: '+name;toast('Limepakuliwa')}catch(e){$('#xm').textContent='Imeshindikana kupakua: '+(e?.message||e)}
+  if(!stu.size&&!tr.size)return $('#xm').textContent=L('Hakuna mwanafunzi aliyesajiliwa bado.','No student registered yet.');
+  try{XLSX.writeFile(wb,name);$('#xm').textContent=L('Faili limepakuliwa: ','File downloaded: ')+name;toast(L('Limepakuliwa','Downloaded'))}catch(e){$('#xm').textContent=L('Imeshindikana kupakua: ','Could not download: ')+(e?.message||e)}
 }
 const stamp=()=>today().replace(/-/g,'');
 $('#xB').onclick=async()=>{await needXLSX();const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(bemisRows());ws['!cols']=Array(27).fill({wch:22});XLSX.utils.book_append_sheet(wb,ws,'Class Students');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Use this code in guardian_relationship_code. These are the registered guardian relationships.'],[],['code','name','id'],...RELKEY]),'Relationship key');save(`students-form-one-${stamp()}.xlsx`,wb)};
-$('#xR').onclick=async()=>{await needXLSX();const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(fullRows());ws['!cols']=Array(31).fill({wch:18});XLSX.utils.book_append_sheet(wb,ws,'Waliosajiliwa');const nr=[...sel.values()].filter(r=>!stu.has(r.k));XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Na.','Namba ya mtihani','Jinsi','Shule atokayo','Halmashauri'],...nr.map((r,i)=>[i+1,r.x,sexW(r.s),r.sc,r.hm])]),'Bado kuripoti');save(`Mapokezi-Form1-Kinzudi-${stamp()}.xlsx`,wb)};
-$('#xC').onclick=async()=>{try{await navigator.clipboard.writeText(fullRows().map(r=>r.join('\t')).join('\n'));toast('Jedwali limenakiliwa')}catch(e){toast('Imeshindikana kunakili')}};
+$('#xR').onclick=async()=>{await needXLSX();const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(fullRows());ws['!cols']=Array(31).fill({wch:18});XLSX.utils.book_append_sheet(wb,ws,'Waliosajiliwa');const nr=[...sel.values()].filter(r=>!stu.has(r.k));XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([L(['Na.','Namba ya mtihani','Jinsi','Shule atokayo','Halmashauri'],['No.','Exam number','Sex','Primary school','Council']),...nr.map((r,i)=>[i+1,r.x,sexW(r.s),r.sc,r.hm])]),L('Bado kuripoti','Not yet reported'));XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(trRows()),L('Wanaohamia','Transfers in'));save(`Mapokezi-Form1-Kinzudi-${stamp()}.xlsx`,wb)};
+$('#xC').onclick=async()=>{try{await navigator.clipboard.writeText(fullRows().map(r=>r.join('\t')).join('\n'));toast(L('Jedwali limenakiliwa','Table copied'))}catch(e){toast(L('Imeshindikana kunakili','Could not copy'))}};
 
 /* ---------- online store (Supabase) ---------- */
-const conn=$('#conn'),setC=(t,c)=>{conn.className='conn '+(c||'');conn.querySelector('span').textContent=t};
+const conn=$('#conn');let lastC=['Inaunganisha…','Connecting…',''];const setC=(t,c,en)=>{lastC=[t,en||t,c||''];conn.className='conn '+(c||'');conn.querySelector('span').textContent=L(t,en||t)};
 const lock=$('#lock'),lmsg=(t,ok)=>{$('#lMsg').textContent=t||'';$('#lMsg').classList.toggle('ok',!!ok)};
 const showL=w=>{lock.classList.remove('hide');['lAuth','lJoin','lWait'].forEach(x=>$('#'+x).classList.toggle('hide',x!==w));$('#lOut').classList.toggle('hide',w==='lAuth')};
 let mode='in';
-$('#lseg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#lseg button').forEach(x=>x.classList.toggle('on',x===b));$('#lNameW').classList.toggle('hide',mode!=='up');$('#lGo').textContent=mode==='up'?'Fungua akaunti':'Ingia';$('#lPw').autocomplete=mode==='up'?'new-password':'current-password';lmsg('')});
+$('#lseg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#lseg button').forEach(x=>x.classList.toggle('on',x===b));$('#lNameW').classList.toggle('hide',mode!=='up');$('#lGo').textContent=mode==='up'?L('Fungua akaunti','Create account'):L('Ingia','Sign in');$('#lPw').autocomplete=mode==='up'?'new-password':'current-password';lmsg('')});
 $('#lGo').onclick=async()=>{
-  const em=$('#lEm').value.trim(),pw=$('#lPw').value;if(!em||!pw)return lmsg('Andika barua pepe na nenosiri.');
-  if(mode==='up'&&(pw.length<8||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)))return lmsg('Nenosiri jipya liwe na herufi 8 au zaidi, likiwa na herufi na namba.');
+  const em=$('#lEm').value.trim(),pw=$('#lPw').value;if(!em||!pw)return lmsg(L('Andika barua pepe na nenosiri.','Type your email and password.'));
+  if(mode==='up'&&(pw.length<8||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)))return lmsg(L('Nenosiri jipya liwe na herufi 8 au zaidi, likiwa na herufi na namba.','A new password needs 8 or more characters, with letters and numbers.'));
   const b=$('#lGo');b.disabled=true;lmsg('');
-  try{if(mode==='up'){const r=chk(await SB.auth.signUp({email:em,password:pw,options:{data:{full_name:$('#lName').value.trim()}}}));if(!r.data.session){lmsg('Akaunti imefunguliwa. Fungua barua pepe yako kuthibitisha, kisha ingia.',true);b.disabled=false;return}}
+  try{if(mode==='up'){const r=chk(await SB.auth.signUp({email:em,password:pw,options:{data:{full_name:$('#lName').value.trim()}}}));if(!r.data.session){lmsg(L('Akaunti imefunguliwa. Fungua barua pepe yako kuthibitisha, kisha ingia.','Account created. Open your email to confirm, then sign in.'),true);b.disabled=false;return}}
     else chk(await SB.auth.signInWithPassword({email:em,password:pw}));
     await boot();
-  }catch(e){lmsg(/invalid login/i.test(e.message)?'Barua pepe au nenosiri si sahihi.':e.message)}
+  }catch(e){lmsg(/invalid login/i.test(e.message)?L('Barua pepe au nenosiri si sahihi.','Wrong email or password.'):e.message)}
   b.disabled=false;
 };
 $('#lPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lGo').click()});
-$('#jGo').onclick=async()=>{try{chk(await SB.rpc('join_school',{p_code:$('#jCode').value.trim(),p_full_name:$('#jName').value.trim()}));await boot()}catch(e){lmsg(/no school/i.test(e.message)?'Msimbo huo haupo.':e.message)}};
+$('#jGo').onclick=async()=>{try{chk(await SB.rpc('join_school',{p_code:$('#jCode').value.trim(),p_full_name:$('#jName').value.trim()}));await boot()}catch(e){lmsg(/no school/i.test(e.message)?L('Msimbo huo haupo.','That code does not exist.'):e.message)}};
 $('#wGo').onclick=()=>boot();
 /* Innovista Shule: kwenye innovista-shule.vercel.app app hii iko /mapokezi/ na inatumia kuingia kwa Hub (ufunguo ule ule wa supabase-js).
    Ukitoka hapo, unatoka kwenye app zote za Hub na kurudi mwanzo. (On the Hub, signing out signs out of every app there.) */
@@ -601,11 +741,11 @@ const ONHUB=/^\/mapokezi(\/|$)/.test(location.pathname);
   if (document.body) add(); else addEventListener('DOMContentLoaded', add);
 })();
 
-const signOut=async()=>{await SB.auth.signOut();if(ONHUB){['subjectTeacherSystem_session_v1','srs-session-v1'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.href='/';return}SID=null;sel=new Map();stu=new Map();all();showL('lAuth');lmsg('')};
+const signOut=async()=>{await SB.auth.signOut();if(ONHUB){['subjectTeacherSystem_session_v1','srs-session-v1'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.href='/';return}SID=null;sel=new Map();stu=new Map();tr=new Map();all();showL('lAuth');lmsg('')};
 $('#lOut').onclick=signOut;$('#out').onclick=signOut;
 
 async function boot(){
-  if(!SB){setC('Hakuna mtandao','off');lmsg('Imeshindikana kupakia mfumo. Hakikisha una intaneti kisha fungua tena.');return}
+  if(!SB){setC('Hakuna mtandao','off','No internet');lmsg(L('Imeshindikana kupakia mfumo. Hakikisha una intaneti kisha fungua tena.','Could not load the system. Check your internet, then open it again.'));return}
   const {data:{session}}=await SB.auth.getSession();
   if(!session){showL('lAuth');return}
   ME=session.user;lmsg('');
@@ -614,31 +754,31 @@ async function boot(){
   const act=(r.data||[]).find(m=>m.active),pend=(r.data||[]).find(m=>!m.active);
   if(!act){$('#jName').value=ME.user_metadata?.full_name||'';showL(pend?'lWait':'lJoin');return}
   SID=act.school_id;ROLE=act.role;lock.classList.add('hide');
-  const sn=act.schools?.name||'Shule';$('#schoolTop').textContent=sn;$('#schoolL').textContent=sn;$('#meL').textContent=`${act.full_name||ME.email} · ${ME.email} · ${ROLE==='admin'?'Msimamizi':'Mwalimu'}`;
+  const sn=act.schools?.name||'Shule';$('#schoolTop').textContent=sn;$('#schoolL').textContent=sn;ME.full_name=act.full_name;meLine();
   await load();listen();members();
 }
 async function fetchAll(t,cols){let out=[],from=0;for(;;){const r=chk(await SB.from(t).select(cols).eq('school_id',SID).range(from,from+999));out=out.concat(r.data);if(r.data.length<1000)break;from+=1000}return out}
 async function load(){
-  setC('Inapakia…');
+  setC('Inapakia…','','Loading…');
   try{
     const [S,R]=await Promise.all([fetchAll('f1_selection','k,x,s,sc,hm'),fetchAll('f1_students','k,data')]);
     sel=new Map(S.map(r=>[r.k,{x:r.x,k:r.k,s:r.s||'',sc:r.sc||'',hm:r.hm||''}]));
-    stu=new Map(R.filter(r=>r.data).map(r=>[r.k,r.data]));
+    stu=new Map(R.filter(r=>r.data&&!r.data.transfer).map(r=>[r.k,r.data]));tr=new Map(R.filter(r=>r.data&&r.data.transfer).map(r=>[r.k,r.data]));
     const w=new Set([...WARDS,...[...stu.values()].map(v=>v.ward).filter(Boolean)]);$('#wards').innerHTML=[...w].map(x=>`<option value="${esc(x)}">`).join('');
-    setC('Mtandaoni','on');all();
-  }catch(e){setC('Hakuna mtandao','off');toast('Imeshindikana kupakia: '+(e.message||e))}
+    setC('Mtandaoni','on','Online');all();
+  }catch(e){setC('Hakuna mtandao','off','No internet');toast(L('Imeshindikana kupakia: ','Could not load: ')+(e.message||e))}
 }
 let ch=null,lt=null;
 function listen(){if(ch)return;const re=()=>{clearTimeout(lt);lt=setTimeout(load,800)};ch=SB.channel('f1-'+SID).on('postgres_changes',{event:'*',schema:'public',table:'f1_students',filter:'school_id=eq.'+SID},re).on('postgres_changes',{event:'*',schema:'public',table:'f1_selection',filter:'school_id=eq.'+SID},re).subscribe()}
-addEventListener('online',()=>SID&&load());addEventListener('offline',()=>setC('Hakuna mtandao','off'));
+addEventListener('online',()=>SID&&load());addEventListener('offline',()=>setC('Hakuna mtandao','off','No internet'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SID)load()});
 async function members(){
   const r=await SB.from('members').select('user_id,full_name,email,role,active').eq('school_id',SID).order('created_at');
   if(r.error)return $('#memL').textContent=r.error.message;
-  $('#memL').innerHTML=r.data.map(m=>`<div class="mem"><div><b>${esc(m.full_name||m.email)}</b><div class="small mute">${esc(m.email)} · ${m.role==='admin'?'Msimamizi':'Mwalimu'}</div></div>${m.active?'<span class="badge">Hai</span>':ROLE==='admin'?`<button class="btn sm pri" data-ok="${esc(m.user_id)}">Idhinisha</button>`:'<span class="badge a">Anasubiri</span>'}</div>`).join('');
+  $('#memL').innerHTML=r.data.map(m=>`<div class="mem"><div><b>${esc(m.full_name||m.email)}</b><div class="small mute">${esc(m.email)} · ${m.role==='admin'?L('Msimamizi','Admin'):L('Mwalimu','Teacher')}</div></div>${m.active?`<span class="badge">${L('Hai','Active')}</span>`:ROLE==='admin'?`<button class="btn sm pri" data-ok="${esc(m.user_id)}">${L('Idhinisha','Approve')}</button>`:`<span class="badge a">${L('Anasubiri','Waiting')}</span>`}</div>`).join('');
   if(ROLE==='admin'){const s=await SB.from('schools').select('join_code').eq('id',SID).single();if(s.data){$('#jcode').textContent=s.data.join_code||'—';$('#joinBox').classList.remove('hide')}}
 }
-$('#memL').addEventListener('click',async e=>{const b=e.target.closest('[data-ok]');if(!b)return;b.disabled=true;const r=await SB.from('members').update({active:true}).eq('school_id',SID).eq('user_id',b.dataset.ok);if(r.error){toast(r.error.message);b.disabled=false}else{toast('Ameidhinishwa');members()}});
+$('#memL').addEventListener('click',async e=>{const b=e.target.closest('[data-ok]');if(!b)return;b.disabled=true;const r=await SB.from('members').update({active:true}).eq('school_id',SID).eq('user_id',b.dataset.ok);if(r.error){toast(r.error.message);b.disabled=false}else{toast(L('Ameidhinishwa','Approved'));members()}});
 if(SB)SB.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){SID=null;showL('lAuth')}});
 
 /* ---------- install (PWA) ---------- */
@@ -648,7 +788,7 @@ $('#inst').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferre
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 boot();
 $('#wards').innerHTML=WARDS.map(x=>`<option value="${esc(x)}">`).join('');
-all();
+all();applyStatic();
 }
 </script>
 </body>
